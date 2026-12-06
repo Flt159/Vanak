@@ -69,7 +69,6 @@
         </button>
         <div class="flex items-center gap-2 flex-wrap">
           <h1 class="text-sm sm:text-base font-black text-white">مجتمع ونک</h1>
-          <span id="header-version-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">v0.0</span>
           <span id="cloud-sync-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Supabase</span>
         </div>
       </div>
@@ -860,9 +859,6 @@
         <button role="tab" onclick="switchAdminTab('messages')" id="atab-messages" class="flex-1 min-w-[90px] py-2 px-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 inline-flex items-center justify-center gap-1.5">
           <span>بخش چت</span>
         </button>
-        <button role="tab" onclick="switchAdminTab('update')" id="atab-update" class="super-only flex-1 min-w-[90px] py-2 px-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800">
-          آپدیت
-        </button>
       </div>
 
       <div role="tabpanel" id="apanel-managers" class="hidden super-only rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-5">
@@ -1270,63 +1266,6 @@
           <div id="admin-chat-host"></div>
         </div>
       </div>
-
-      <!-- سربرگ: آپدیت برنامه -->
-      <div role="tabpanel" id="apanel-update" class="hidden super-only rounded-2xl bg-slate-900 border border-cyan-500/30 p-4 sm:p-5 space-y-5">
-        <div class="space-y-1">
-          <h3 class="text-sm sm:text-base font-black text-cyan-300">آپدیت برنامه و پشتیبان‌گیری بدون نیاز به بازنویسی از اول</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            هر زمان نسخه جدید برنامه (فایل <span class="font-mono text-amber-300">.html</span>) آماده شد، می‌توانید از همین بخش آن را بارگذاری کنید تا تمام اطلاعات ذخیره‌شده به نسخه جدید منتقل شود.
-          </p>
-        </div>
-
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div>
-              <span class="text-slate-400">نسخه فعال برنامه:</span>
-              <strong id="update-current-version" class="font-mono text-emerald-400 mr-1">v0.0</strong>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="downloadJsonBackup()" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs flex items-center gap-1.5">
-                <i data-lucide="download" class="w-4 h-4"></i>
-                <span>دانلود نسخه پشتیبان داده (JSON)</span>
-              </button>
-              <button onclick="downloadCurrentHtmlWithData()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center gap-1.5">
-                <i data-lucide="file-code" class="w-4 h-4"></i>
-                <span>دانلود فایل کامل همراه با داده‌ها (HTML)</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="rounded-xl bg-slate-950 border border-amber-500/35 p-4 space-y-3">
-          <h4 class="text-xs sm:text-sm font-bold text-amber-300">اعمال فایل آپدیت جدید (.html) روی همین دستگاه</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div>
-              <label class="block text-slate-300 mb-1">شماره نسخه جدید (اختیاری)</label>
-              <input type="text" id="update-new-version-input" placeholder="مثلاً v0.1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 font-mono text-white">
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-slate-300 mb-1">انتخاب فایل HTML نسخه جدید</label>
-              <input type="file" id="update-html-file-input" accept=".html,text/html" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-200 file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-slate-950 file:font-bold">
-            </div>
-          </div>
-          <button onclick="applyHtmlAppUpdate()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-2">
-            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-            <span>اعمال آپدیت و حفظ تمام اطلاعات</span>
-          </button>
-        </div>
-
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-3">
-          <h4 class="text-xs sm:text-sm font-bold text-cyan-300">بازیابی اطلاعات از فایل پشتیبان (JSON)</h4>
-          <div class="flex flex-wrap items-center gap-2">
-            <input type="file" id="restore-json-file-input" accept=".json,application/json" class="flex-1 min-w-[200px] bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-200">
-            <button onclick="restoreJsonBackup()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-bold text-xs">
-              بازیابی اطلاعات
-            </button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <div id="print-zone" class="hidden"></div>
@@ -1339,7 +1278,6 @@
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
 
-    const DEFAULT_APP_VERSION = 'v0.0';
     const BLOCKS = ['بلوک ۱', 'بلوک ۲', 'بلوک ۳', 'بلوک ۴', 'بلوک ۵', 'بلوک ۶', 'بلوک ۷'];
     const SHIFT_ZONES = [
       'همه محدوده‌ها', 'بلوک ۱', 'بلوک ۲', 'بلوک ۳', 'بلوک ۴',
@@ -1370,7 +1308,6 @@
     const LOCKOUT_DURATION_MS = 3 * 60 * 1000;
 
     const KEYS = {
-      appVersion: 'vanak_v00_app_version',
       complexMgr: 'vanak_v00_complex_mgr',
       blockMgrs: 'vanak_v00_block_mgrs',
       managerRequests: 'vanak_v00_manager_role_requests',
@@ -1400,8 +1337,6 @@
       const cleaned = String(rawTitle || '').replace(/مدیر\s*کل/g, '').replace(/فرزاد\s*لطفی/g, '').replace(/[()]/g, '').trim();
       return cleaned || 'مدیریت مجتمع';
     }
-
-    let appVersion = localStorage.getItem(KEYS.appVersion) || DEFAULT_APP_VERSION;
 
     let complexManager = JSON.parse(localStorage.getItem(KEYS.complexMgr) || 'null') || {
       name: 'مدیریت مجتمع',
@@ -1626,11 +1561,7 @@
     function applySingleKeyRemoteData(key, val) {
       isApplyingRemoteState = true;
       try {
-        if (key === KEYS.appVersion && val != null) {
-          appVersion = String(val);
-          localStorage.setItem(KEYS.appVersion, appVersion);
-          syncVersionBadge();
-        } else if (key === KEYS.complexMgr && val) {
+        if (key === KEYS.complexMgr && val) {
           complexManager = { ...val, name: sanitizeComplexDisplayTitle(val.name) };
           localStorage.setItem(KEYS.complexMgr, JSON.stringify(complexManager));
         } else if (key === KEYS.blockMgrs && Array.isArray(val)) {
@@ -1875,7 +1806,6 @@
 
       const actor = getCurrentChatActor();
 
-      // نوار افقی مدیران بلوک و مدیریت در بالا با آیکون و بالون نمایش نام
       const topRowItems = [
         {
           name: 'مدیریت مجتمع',
@@ -1918,7 +1848,6 @@
 
       host.innerHTML = `
         <div class="rounded-2xl bg-slate-950 border border-amber-500/40 p-3 sm:p-4 space-y-3 shadow-xl">
-          <!-- نوار افقی مدیران -->
           <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5 space-y-2">
             <div class="flex items-center justify-between gap-2 px-1">
               <span class="text-xs font-black text-amber-300">چت پشتیبانی مدیریت مجتمع و مدیران بلوک</span>
@@ -1931,16 +1860,13 @@
             </div>
           </div>
 
-          <!-- فضای چت -->
           <div id="support-chat-messages-list" class="space-y-2.5 h-80 sm:h-96 overflow-y-auto px-2 py-3 rounded-xl bg-slate-900/70 border border-slate-800 text-xs"></div>
 
-          <!-- پیش‌نمایش ریپلای -->
           <div id="support-chat-reply-banner" class="${supportChatReplyTo ? '' : 'hidden'} rounded-lg bg-amber-950/50 border border-amber-500/40 px-3 py-1.5 text-[11px] text-amber-200 flex items-center justify-between gap-2">
             <span id="support-chat-reply-preview" class="truncate">${supportChatReplyTo ? `↩ پاسخ به ${escapeHtmlText(supportChatReplyTo.senderName)}: ${escapeHtmlText(supportChatReplyTo.preview)}` : ''}</span>
             <button type="button" onclick="clearSupportChatReply()" class="text-rose-300 hover:text-rose-200 font-bold shrink-0">لغو ✕</button>
           </div>
 
-          <!-- پیش‌نمایش عکس -->
           <div id="support-chat-image-preview" class="${supportChatDraftImage ? '' : 'hidden'} rounded-xl bg-slate-900 border border-amber-500/30 p-2.5 flex items-center justify-between gap-2 text-[11px]">
             ${supportChatDraftImage ? `
               <div class="flex items-center gap-2.5 min-w-0">
@@ -1951,7 +1877,6 @@
             ` : ''}
           </div>
 
-          <!-- نوار پایین ارسال (بدون بیرون زدن از صفحه) -->
           <div class="flex items-center gap-2 w-full min-w-0">
             <button type="button" onclick="document.getElementById('support-chat-image-input').click()" title="ارسال عکس" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0">
               <i data-lucide="image-plus" class="w-4 h-4"></i>
@@ -2256,7 +2181,6 @@
 
       host.innerHTML = `
         <div class="rounded-2xl bg-slate-950 border border-cyan-500/40 p-3 sm:p-4 space-y-3 shadow-xl">
-          <!-- نوار افقی اعضای چت بلوک -->
           <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5 space-y-2">
             <div class="flex items-center justify-between gap-2 px-1">
               <h4 class="text-xs sm:text-sm font-black text-cyan-300">چت اختصاصی ${escapeHtmlText(targetBlock)}</h4>
@@ -2272,16 +2196,13 @@
             ${blockSwitcherHtml}
           </div>
 
-          <!-- فضای چت -->
           <div id="block-chat-messages-list" class="space-y-2.5 h-80 sm:h-96 overflow-y-auto px-2 py-3 rounded-xl bg-slate-900/70 border border-slate-800 text-xs"></div>
 
-          <!-- ریپلای -->
           <div id="block-chat-reply-banner" class="${blockChatReplyTo ? '' : 'hidden'} rounded-lg bg-cyan-950/50 border border-cyan-500/40 px-3 py-1.5 text-[11px] text-cyan-200 flex items-center justify-between gap-2">
             <span id="block-chat-reply-preview" class="truncate">${blockChatReplyTo ? `↩ پاسخ به ${escapeHtmlText(blockChatReplyTo.senderName)}: ${escapeHtmlText(blockChatReplyTo.preview)}` : ''}</span>
             <button type="button" onclick="clearBlockChatReply()" class="text-rose-300 hover:text-rose-200 font-bold shrink-0">لغو ✕</button>
           </div>
 
-          <!-- پیش‌نمایش عکس -->
           <div id="block-chat-image-preview" class="${blockChatDraftImage ? '' : 'hidden'} rounded-xl bg-slate-900 border border-cyan-500/30 p-2.5 flex items-center justify-between gap-2 text-[11px]">
             ${blockChatDraftImage ? `
               <div class="flex items-center gap-2.5 min-w-0">
@@ -2292,7 +2213,6 @@
             ` : ''}
           </div>
 
-          <!-- نوار پایین ارسال (بدون بیرون زدن از صفحه) -->
           <div class="flex items-center gap-2 w-full min-w-0">
             <button type="button" onclick="document.getElementById('block-chat-image-input').click()" title="ارسال عکس" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shrink-0">
               <i data-lucide="image-plus" class="w-4 h-4"></i>
@@ -2783,7 +2703,6 @@
     }
 
     const KEY_TO_GETTER = {
-      [KEYS.appVersion]: () => appVersion,
       [KEYS.complexMgr]: () => complexManager,
       [KEYS.blockMgrs]: () => blockManagers,
       [KEYS.managerRequests]: () => managerRoleRequests,
@@ -2823,15 +2742,6 @@
       } else {
         localStorage.removeItem(KEYS.rememberedAuth);
       }
-
-      syncVersionBadge();
-    }
-
-    function syncVersionBadge() {
-      const b1 = document.getElementById('header-version-badge');
-      const b2 = document.getElementById('update-current-version');
-      if (b1) b1.textContent = appVersion;
-      if (b2) b2.textContent = appVersion;
     }
 
     function showToast(msg, type = 'info') {
@@ -2977,7 +2887,7 @@
 
     function getFaDate(d = new Date()) {
       try {
-        return new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+        return new Intl.DateTimeFormat('fa-IR-u-nu-latn', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
       } catch (_) {
         return d.toISOString().slice(0, 10);
       }
@@ -2985,6 +2895,17 @@
 
     function getTimeHM(d = new Date()) {
       return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function updateClockAndDateDisplay(now = new Date()) {
+      const clockEl = document.getElementById('live-clock');
+      const dateEl = document.getElementById('live-date');
+      if (clockEl) {
+        clockEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      }
+      if (dateEl) {
+        dateEl.textContent = getFaDate(now);
+      }
     }
 
     function getShiftTitle(shift) {
@@ -3045,9 +2966,10 @@
       collapseAuthBoxes();
       hideAllViews();
       document.getElementById('view-home').classList.remove('hidden');
+      updateClockAndDateDisplay(new Date());
+      startStationTimerTicker();
       refreshAllCaptchas();
       updateAllLockStatuses();
-      syncVersionBadge();
       refreshIconsSafely();
     }
 
@@ -4414,263 +4336,266 @@
 
     function submitAttendanceQr() {
       const code = document.getElementById('attendance-qr-input').value.trim().toUpperCase();
-      processAttendanceCode(code);
+      if (!code) {
+        showToast('کد QR حضور و غیاب را وارد یا اسکن کنید.', 'warning');
+        return;
+      }
+      processAttendanceScan(code);
     }
 
-    function processAttendanceCode(rawCode) {
+    function processAttendanceScan(rawCode) {
       if (!currentSession || currentSession.role !== 'guard') return;
       const code = String(rawCode || '').trim().toUpperCase();
       if (code !== ATTENDANCE_QR_CODE) {
-        showToast(`کد حضور و غیاب نامعتبر است. کد صحیح: ${ATTENDANCE_QR_CODE}`, 'error');
+        showToast('این QR کد مربوط به حضور و غیاب نگهبان نیست.', 'error');
         return;
       }
 
-      const guardName = currentSession.fullName;
-      const shift = currentSession.shift;
-      const today = getFaDate();
       const now = new Date();
-      const currentHHMM = getTimeHM(now);
+      const today = getFaDate(now);
+      const timeNow = getTimeHM(now);
+      const shift = currentSession.shift;
+      const shiftStartHour = shift === 'day' ? 7 : 19;
+      const minutesFromShiftStart = (now.getHours() * 60 + now.getMinutes()) - (shiftStartHour * 60);
+      const onTimeFirstHour = minutesFromShiftStart >= 0 && minutesFromShiftStart <= 60;
 
-      const expectedStartHour = shift === 'day' ? 7 : 19;
-      const expectedStartMinutes = expectedStartHour * 60;
-      const actualMinutes = now.getHours() * 60 + now.getMinutes();
-      const diffMin = actualMinutes - expectedStartMinutes;
+      attendanceLogs = attendanceLogs.filter(a => !(a.date === today && a.guardName === currentSession.fullName && a.isMissedShiftStart));
 
-      let onTimeFirstHour = true;
-      let delayReason = '';
-      if (diffMin > 0 && diffMin <= 180) {
-        onTimeFirstHour = false;
-        delayReason = `تاخیر ${diffMin} دقیقه‌ای در شروع شیفت (مقرر: ${String(expectedStartHour).padStart(2, '0')}:00، ثبت: ${currentHHMM})`;
-      }
-
-      attendanceLogs = attendanceLogs.filter(a => !(a.date === today && a.guardName === guardName && a.isMissedShiftStart));
       attendanceLogs.unshift({
         id: `ATT_${Date.now()}`,
-        guardName,
+        guardName: currentSession.fullName,
         shift,
         zone: 'همه محدوده‌ها',
         date: today,
-        time: currentHHMM,
+        time: timeNow,
         onTimeFirstHour,
         isMissedShiftStart: false,
-        delayReason
+        delayReason: onTimeFirstHour ? '' : 'ثبت حضور خارج از بازه ساعت اول شروع شیفت'
       });
 
       document.getElementById('attendance-qr-input').value = '';
       saveState([KEYS.attendanceLogs]);
       renderGuardPanel();
-      showToast(onTimeFirstHour ? 'حضور و غیاب شما در موعد مقرر ثبت شد.' : `حضور ثبت شد؛ ${delayReason}`, onTimeFirstHour ? 'success' : 'warning');
-    }
-
-    function startStationScanFlow(stationId) {
-      if (!currentSession || currentSession.role !== 'guard') return;
-      const st = stationsList.find(s => s.id === stationId);
-      if (!st) return;
-
-      const currentSlot = getCurrentHourSlotLabel();
-      const leaveHoursSet = getApprovedLeaveHoursForGuardToday(currentSession.fullName, currentSession.shift);
-      if (leaveHoursSet.has(currentSlot)) {
-        showToast(`در ساعت ${currentSlot} مرخصی تاییدشده دارید و نیازی به اسکن این ساعت نیست.`, 'info');
-        return;
-      }
-
-      const nowMs = Date.now();
-      const minAllowedGapMs = Math.max(25, (st.moveMinutes || 2) * 15) * 1000;
-      const prevScan = patrolLogs.find(p => p.guardName === currentSession.fullName && p.date === getFaDate());
-      if (prevScan && prevScan.timestampMs && (nowMs - prevScan.timestampMs) < minAllowedGapMs) {
-        const elapsedSec = Math.floor((nowMs - prevScan.timestampMs) / 1000);
-        patrolLogs.unshift({
-          id: `PAT_FLAG_${nowMs}`,
-          guardName: currentSession.fullName,
-          shift: currentSession.shift,
-          zone: st.block || 'همه محدوده‌ها',
-          stationId: st.id,
-          stationName: st.name,
-          slotLabel: currentSlot,
-          date: getFaDate(),
-          time: getTimeHM(),
-          timestampMs: nowMs,
-          delayed: false,
-          flagged: true,
-          reason: `مغایرت الگوی حرکت: فاصله اسکن نسبت به ایستگاه قبلی فقط ${elapsedSec} ثانیه بوده است`
-        });
-        saveState([KEYS.patrolLogs]);
-        showToast(`⚠️ مغایرت زمانی اسکن در ${st.name} ثبت شد (اسکن سریع‌تر از مسیر واقعی).`, 'warning');
-      }
-
-      activeStationTimer = {
-        stationId: st.id,
-        stationName: st.name,
-        moveMinutes: st.moveMinutes || 2,
-        startedAt: Date.now()
-      };
-      startStationTimerTicker();
-      openScannerCamera('station', st.id);
+      showToast('حضور و غیاب شما ثبت شد؛ اکنون می‌توانید گشت ساعتی ایستگاه‌ها را آغاز کنید.', 'success');
     }
 
     function startStationTimerTicker() {
       stopStationTimerInterval();
       stationTimerInterval = setInterval(() => {
         const now = new Date();
+        updateClockAndDateDisplay(now);
+
         const minKey = `${getFaDate(now)}_${now.getHours()}_${now.getMinutes()}`;
         if (minKey !== lastShiftCheckMinuteKey) {
           lastShiftCheckMinuteKey = minKey;
           checkShiftStartDelayReports(now);
         }
 
-        const clockEl = document.getElementById('live-clock');
-        const dateEl = document.getElementById('live-date');
-        if (clockEl) {
-          clockEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-        }
-        if (dateEl) {
-          dateEl.textContent = getFaDate(now);
-        }
-
-        if (!document.getElementById('view-guard').classList.contains('hidden')) {
-          const slotEl = document.getElementById('guard-slot-label');
-          if (slotEl) slotEl.textContent = getCurrentHourSlotLabel(now);
-        }
-
         if (activeStationTimer) {
-          const elapsedSec = Math.floor((Date.now() - activeStationTimer.startedAt) / 1000);
-          const allowedSec = activeStationTimer.moveMinutes * 60;
-          const timerLabel = document.getElementById(`station-live-timer-${activeStationTimer.stationId}`);
-          if (timerLabel) {
-            if (elapsedSec <= allowedSec) {
-              const rem = allowedSec - elapsedSec;
-              timerLabel.textContent = `زمان مجاز حرکت به ${activeStationTimer.stationName}: ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
-              timerLabel.className = 'text-xs font-mono font-bold text-emerald-400';
+          const remMs = activeStationTimer.deadlineMs - Date.now();
+          const el = document.getElementById(`station-live-timer-${activeStationTimer.stationId}`);
+          if (el) {
+            if (remMs >= 0) {
+              const sec = Math.floor(remMs / 1000);
+              const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+              const ss = String(sec % 60).padStart(2, '0');
+              el.textContent = `مهلت حرکت تا این ایستگاه: ${mm}:${ss}`;
+              el.className = 'text-xs font-mono font-bold text-amber-400';
             } else {
-              const over = elapsedSec - allowedSec;
-              timerLabel.textContent = `تاخیر در ${activeStationTimer.stationName}: +${Math.floor(over / 60)}:${String(over % 60).padStart(2, '0')}`;
-              timerLabel.className = 'text-xs font-mono font-bold text-rose-400';
+              const overSec = Math.floor(Math.abs(remMs) / 1000);
+              const mm = String(Math.floor(overSec / 60)).padStart(2, '0');
+              const ss = String(overSec % 60).padStart(2, '0');
+              el.textContent = `⚠️ تاخیر در رسیدن به ایستگاه: +${mm}:${ss}`;
+              el.className = 'text-xs font-mono font-bold text-rose-400';
             }
           }
         }
       }, 1000);
     }
 
+    function startStationScanFlow(stationId) {
+      const st = stationsList.find(s => s.id === stationId);
+      if (!st) return;
+
+      const now = new Date();
+      const slot = getCurrentHourSlotLabel(now);
+      const leaveHours = getApprovedLeaveHoursForGuardToday(currentSession.fullName, currentSession.shift);
+      if (leaveHours.has(slot)) {
+        showToast(`در ساعت ${slot} مرخصی تاییدشده دارید؛ نوبت اسکن این ساعت حذف شده است.`, 'warning');
+        return;
+      }
+
+      if (!activeStationTimer || activeStationTimer.stationId !== st.id) {
+        activeStationTimer = {
+          stationId: st.id,
+          startedAtMs: Date.now(),
+          deadlineMs: Date.now() + (st.moveMinutes || 2) * 60 * 1000
+        };
+        renderGuardPanel();
+      }
+      openScannerCamera('station', st.id);
+    }
+
     function submitGuardStationCode() {
       const code = document.getElementById('guard-manual-code').value.trim().toUpperCase();
-      if (!code) return;
-      processStationQrCode(code, targetStationId);
+      if (!code) {
+        showToast('کد ایستگاه را وارد کنید.', 'warning');
+        return;
+      }
+      processStationScanCode(code, targetStationId);
       document.getElementById('guard-manual-code').value = '';
     }
 
-    function processStationQrCode(rawCode, expectedStationId = null) {
+    function processStationScanCode(rawCode, expectedStationId = null) {
       if (!currentSession || currentSession.role !== 'guard') return;
       const code = String(rawCode || '').trim().toUpperCase();
-      const matched = stationsList.find(s => s.id.toUpperCase() === code);
-      if (!matched) {
-        showToast('کد QR ایستگاه معتبر نیست.', 'error');
+      const st = stationsList.find(s => s.id.toUpperCase() === code);
+      if (!st) {
+        showToast(`کد ایستگاه «${code}» معتبر نیست.`, 'error');
         return;
       }
-      if (expectedStationId && matched.id !== expectedStationId) {
-        showToast(`این QR متعلق به ایستگاه ${matched.name} است؛ ایستگاه مورد نظر را اسکن کنید.`, 'warning');
+      if (expectedStationId && st.id !== expectedStationId) {
+        showToast(`این QR مربوط به «${st.name}» است نه ایستگاه انتخاب‌شده.`, 'warning');
+        return;
+      }
+
+      const now = new Date();
+      const today = getFaDate(now);
+      const timeNow = getTimeHM(now);
+      const slot = getCurrentHourSlotLabel(now);
+
+      const leaveHours = getApprovedLeaveHoursForGuardToday(currentSession.fullName, currentSession.shift);
+      if (leaveHours.has(slot)) {
+        showToast(`در ساعت ${slot} مرخصی تاییدشده دارید؛ ثبت سرکشی لازم نیست.`, 'info');
+        return;
+      }
+
+      const alreadyInSlot = patrolLogs.some(
+        p => p.date === today && p.guardName === currentSession.fullName && p.slotLabel === slot && p.stationId === st.id
+      );
+      if (alreadyInSlot) {
+        showToast(`ایستگاه «${st.name}» در نوبت ${slot} قبلاً ثبت شده است.`, 'info');
         return;
       }
 
       let delayed = false;
-      let delaySeconds = 0;
-      if (activeStationTimer && activeStationTimer.stationId === matched.id) {
-        const elapsedSec = Math.floor((Date.now() - activeStationTimer.startedAt) / 1000);
-        const allowedSec = activeStationTimer.moveMinutes * 60;
-        if (elapsedSec > allowedSec) {
-          delayed = true;
-          delaySeconds = elapsedSec - allowedSec;
+      let delayMinutes = 0;
+      if (activeStationTimer && activeStationTimer.stationId === st.id && Date.now() > activeStationTimer.deadlineMs) {
+        delayed = true;
+        delayMinutes = Math.max(1, Math.ceil((Date.now() - activeStationTimer.deadlineMs) / 60000));
+      }
+
+      let flagged = false;
+      let flagReason = '';
+      const guardTodayLogs = patrolLogs.filter(p => p.date === today && p.guardName === currentSession.fullName);
+      if (guardTodayLogs.length > 0) {
+        const lastLog = guardTodayLogs[0];
+        if (lastLog.scannedAtMs && (Date.now() - lastLog.scannedAtMs) < 35000) {
+          flagged = true;
+          flagReason = 'اسکن سریع پشت‌سرهم (کمتر از ۳۵ ثانیه پس از ایستگاه قبلی)';
         }
+      }
+
+      patrolLogs.unshift({
+        id: `PTR_${Date.now()}`,
+        guardName: currentSession.fullName,
+        shift: currentSession.shift,
+        stationId: st.id,
+        stationName: st.name,
+        block: st.block || 'بلوک ۱',
+        date: today,
+        time: timeNow,
+        slotLabel: slot,
+        scannedAtMs: Date.now(),
+        delayed,
+        delayMinutes,
+        flagged,
+        flagReason
+      });
+
+      if (activeStationTimer && activeStationTimer.stationId === st.id) {
         activeStationTimer = null;
       }
 
-      const now = new Date();
-      patrolLogs.unshift({
-        id: `PAT_${Date.now()}`,
-        guardName: currentSession.fullName,
-        shift: currentSession.shift,
-        zone: matched.block || 'همه محدوده‌ها',
-        stationId: matched.id,
-        stationName: matched.name,
-        slotLabel: getCurrentHourSlotLabel(now),
-        date: getFaDate(now),
-        time: getTimeHM(now),
-        timestampMs: Date.now(),
-        delayed,
-        flagged: false,
-        reason: delayed ? `تاخیر ${Math.ceil(delaySeconds / 60)} دقیقه‌ای در رسیدن به ایستگاه` : ''
-      });
-
       saveState([KEYS.patrolLogs]);
       renderGuardPanel();
-      showToast(delayed ? `ایستگاه ${matched.name} با تاخیر ثبت شد.` : `ایستگاه ${matched.name} در موعد مقرر ثبت شد.`, delayed ? 'warning' : 'success');
+
+      if (flagged) showToast(`سرکشی «${st.name}» ثبت شد؛ اما به دلیل اسکن سریع مغایرت ثبت گردید.`, 'warning');
+      else if (delayed) showToast(`سرکشی «${st.name}» با ${delayMinutes} دقیقه تاخیر ثبت شد.`, 'warning');
+      else showToast(`سرکشی ایستگاه «${st.name}» در نوبت ${slot} با موفقیت ثبت شد.`, 'success');
     }
 
-    function openScannerCamera(mode, stationId = null) {
+    async function openScannerCamera(mode, stationId = null) {
       cameraMode = mode;
       targetStationId = stationId;
+
       const box = document.getElementById('guard-camera-box');
       const errEl = document.getElementById('guard-camera-err');
       const lblEl = document.getElementById('guard-camera-mode-label');
-      errEl.textContent = '';
+      const videoEl = document.getElementById('guard-video');
 
+      errEl.textContent = '';
       if (mode === 'attendance') lblEl.textContent = 'دوربین تمام‌صفحه اسکن QR حضور و غیاب نگهبان';
-      else if (mode === 'car') lblEl.textContent = 'دوربین تمام‌صفحه اسکن QR خودرو پارکینگ';
+      else if (mode === 'car') lblEl.textContent = 'دوربین تمام‌صفحه استعلام QR برچسب خودرو';
       else {
         const st = stationsList.find(s => s.id === stationId);
-        lblEl.textContent = `دوربین تمام‌صفحه اسکن QR ایستگاه: ${st ? st.name : ''}`;
+        lblEl.textContent = `دوربین تمام‌صفحه اسکن ایستگاه: ${st ? st.name : ''}`;
       }
 
       box.classList.remove('hidden');
-      refreshIconsSafely();
+      stopStationCameraStreamOnly();
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        errEl.textContent = 'دوربین در این مرورگر پشتیبانی نمی‌شود؛ از ثبت دستی کد استفاده کنید.';
+        errEl.textContent = 'مرورگر شما از دسترسی مستقیم به دوربین پشتیبانی نمی‌کند؛ از فیلد متنی استفاده کنید.';
         return;
       }
 
-      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
-        .then(stream => {
-          stationStream = stream;
-          const video = document.getElementById('guard-video');
-          video.srcObject = stream;
-          video.play();
-          stationRaf = requestAnimationFrame(scanStationVideoFrame);
-        })
-        .catch(() => {
-          errEl.textContent = 'دسترسی به دوربین داده نشد یا در دسترس نیست؛ از کادر ثبت دستی استفاده کنید.';
+      try {
+        stationStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
         });
+        videoEl.srcObject = stationStream;
+        await videoEl.play();
+        scanStationFrameLoop();
+      } catch (_) {
+        errEl.textContent = 'دسترسی به دوربین رد شد یا دوربینی یافت نشد؛ از فیلد متنی استفاده کنید.';
+      }
     }
 
-    function scanStationVideoFrame() {
-      const video = document.getElementById('guard-video');
-      const canvas = document.getElementById('guard-canvas');
-      if (!video || !canvas || video.readyState !== video.HAVE_ENOUGH_DATA) {
-        stationRaf = requestAnimationFrame(scanStationVideoFrame);
-        return;
+    function scanStationFrameLoop() {
+      const videoEl = document.getElementById('guard-video');
+      const canvasEl = document.getElementById('guard-canvas');
+      if (!videoEl || !canvasEl || document.getElementById('guard-camera-box').classList.contains('hidden')) return;
+
+      if (videoEl.readyState === videoEl.HAVE_ENOUGH_DATA) {
+        canvasEl.width = videoEl.videoWidth;
+        canvasEl.height = videoEl.videoHeight;
+        const ctx = canvasEl.getContext('2d');
+        ctx.drawImage(videoEl, 0, 0, canvasEl.width, canvasEl.height);
+        const imgData = ctx.getImageData(0, 0, canvasEl.width, canvasEl.height);
+        if (window.jsQR) {
+          const code = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'dontInvert' });
+          if (code && code.data) {
+            const scanned = code.data.trim();
+            stopStationCamera();
+            if (cameraMode === 'attendance') {
+              document.getElementById('attendance-qr-input').value = scanned;
+              processAttendanceScan(scanned);
+            } else if (cameraMode === 'car') {
+              document.getElementById('check-car-qr-input').value = scanned;
+              checkResidentCarQr();
+            } else {
+              processStationScanCode(scanned, targetStationId);
+            }
+            return;
+          }
+        }
       }
-
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const code = window.jsQR ? window.jsQR(imgData.data, imgData.width, imgData.height) : null;
-
-      if (code && code.data) {
-        const scanned = code.data.trim();
-        stopStationCamera();
-        if (cameraMode === 'attendance') processAttendanceCode(scanned);
-        else if (cameraMode === 'car') {
-          document.getElementById('check-car-qr-input').value = scanned;
-          checkResidentCarQr();
-        } else processStationQrCode(scanned, targetStationId);
-        return;
-      }
-
-      stationRaf = requestAnimationFrame(scanStationVideoFrame);
+      stationRaf = requestAnimationFrame(scanStationFrameLoop);
     }
 
-    function stopStationCamera() {
+    function stopStationCameraStreamOnly() {
       if (stationRaf) {
         cancelAnimationFrame(stationRaf);
         stationRaf = null;
@@ -4679,370 +4604,325 @@
         stationStream.getTracks().forEach(t => t.stop());
         stationStream = null;
       }
+    }
+
+    function stopStationCamera() {
+      stopStationCameraStreamOnly();
       targetStationId = null;
-      document.getElementById('guard-camera-box')?.classList.add('hidden');
+      document.getElementById('guard-camera-box').classList.add('hidden');
     }
 
     function checkResidentCarQr() {
-      const qrVal = document.getElementById('check-car-qr-input').value.trim();
+      const qrCode = document.getElementById('check-car-qr-input').value.trim();
       const resBox = document.getElementById('car-lookup-result');
-      resBox.classList.remove('hidden');
-
-      if (!qrVal) {
-        resBox.innerHTML = '<span class="text-amber-300">کد QR خودرو را وارد یا اسکن کنید.</span>';
+      if (!qrCode) {
+        showToast('کد QR خودرو را وارد یا اسکن کنید.', 'warning');
         return;
       }
 
-      let foundRec = null;
-      let foundCar = null;
+      let matchedUnit = null;
+      let matchedCar = null;
 
-      for (const r of residentsVehicles) {
-        if (r.deleted === true || r.hasNoCar) continue;
-        const matchCar = getUnitCars(r).find(c => c.qrCodeValue === qrVal);
-        if (matchCar) {
-          foundRec = r;
-          foundCar = matchCar;
+      for (const u of residentsVehicles) {
+        if (u.deleted === true) continue;
+        const cars = getUnitCars(u);
+        const foundCar = cars.find(c => String(c.qrCodeValue || '').toLowerCase() === qrCode.toLowerCase());
+        if (foundCar) {
+          matchedUnit = u;
+          matchedCar = foundCar;
           break;
         }
       }
 
-      if (!foundRec || !foundCar) {
-        resBox.innerHTML = '<div class="text-rose-400 font-bold">❌ این QR کد در سامانه ثبت نشده است (خودرو غیرمجاز یا مهمان).</div>';
+      resBox.classList.remove('hidden');
+      if (!matchedUnit || !matchedCar) {
+        resBox.innerHTML = `<div class="text-rose-400 font-bold">❌ این QR کد در سامانه ثبت نشده است (احتمالاً خودروی مهمان یا جعلی).</div>`;
         return;
       }
 
-      if (foundRec.active === false) {
-        resBox.innerHTML = `<div class="text-rose-400 font-bold">⛔ حساب واحد ${escapeHtmlText(foundRec.block)} واحد ${escapeHtmlText(foundRec.unit)} غیرفعال شده است؛ این برچسب QR فاقد اعتبار است.</div>`;
+      if (matchedUnit.active === false) {
+        resBox.innerHTML = `<div class="text-rose-400 font-bold">⛔ حساب واحد ${escapeHtmlText(matchedUnit.block)} واحد ${escapeHtmlText(matchedUnit.unit)} غیرفعال شده و برچسب QR فاقد اعتبار است.</div>`;
         return;
       }
 
-      if (foundCar.status !== 'approved') {
-        resBox.innerHTML = `<div class="text-amber-300 font-bold">⏳ برچسب QR این خودرو هنوز تایید نهایی نشده است (${escapeHtmlText(foundRec.block)} واحد ${escapeHtmlText(foundRec.unit)}).</div>`;
+      if (matchedCar.status !== 'approved') {
+        resBox.innerHTML = `<div class="text-amber-300 font-bold">⏳ برچسب این خودرو هنوز تایید نهایی نشده است.</div>`;
         return;
       }
 
-      const occTxt = foundRec.occupancyType === 'tenant'
-        ? `مستجر (مالک: ${escapeHtmlText(foundRec.landlordName)} - ${formatPhoneLink(foundRec.landlordPhone)})`
+      const occText = matchedUnit.occupancyType === 'tenant'
+        ? `مستجر (مالک: ${escapeHtmlText(matchedUnit.landlordName)} - ${formatPhoneLink(matchedUnit.landlordPhone)})`
         : 'مالک';
 
       resBox.innerHTML = `
-        <div class="text-emerald-300 font-bold">✅ خودرو مجاز و تاییدشده (${escapeHtmlText(foundRec.block)} - واحد ${escapeHtmlText(foundRec.unit)})</div>
-        <div class="text-slate-200">ساکن: <strong>${escapeHtmlText(formatResidentWithGender(foundRec))}</strong> • وضعیت: ${occTxt}</div>
-        <div class="text-slate-300">خودرو: ${escapeHtmlText(foundCar.carModel)} • پلاک: <span class="font-mono text-cyan-300">${escapeHtmlText(foundCar.plate)}</span> • تماس: ${formatPhoneLink(foundRec.phone)}</div>
+        <div class="text-emerald-300 font-bold">✅ خودرو مجاز و تاییدشده (خودرو ${matchedCar.carIndex === 2 ? 'دوم' : 'اول'})</div>
+        <div>ساکن: <strong>${escapeHtmlText(formatResidentWithGender(matchedUnit))}</strong> • ${escapeHtmlText(matchedUnit.block)} - واحد <strong>${escapeHtmlText(matchedUnit.unit)}</strong></div>
+        <div class="text-cyan-300">وضعیت: ${occText}</div>
+        <div>خودرو: <strong>${escapeHtmlText(matchedCar.carModel)}</strong> • پلاک: <span class="font-mono text-amber-300">${escapeHtmlText(matchedCar.plate)}</span> • تماس: ${formatPhoneLink(matchedUnit.phone)}</div>
       `;
     }
 
     function submitParkingViolationReport() {
       const desc = document.getElementById('violation-plate-or-desc').value.trim();
       if (!desc) {
-        showToast('پلاک یا شرح تخلف پارکینگ را وارد کنید.', 'warning');
+        showToast('پلاک یا شرح تخلف/مزاحمت را وارد کنید.', 'warning');
         return;
       }
       violationsList.unshift({
         id: `VIO_${Date.now()}`,
         guardName: currentSession?.fullName || 'نگهبان',
+        shift: currentSession?.shift || 'day',
+        block: 'همه محدوده‌ها',
         description: desc,
         date: getFaDate(),
         time: getTimeHM(),
+        boardDecision: 'pending',
         warningIssued: false
       });
       document.getElementById('violation-plate-or-desc').value = '';
       saveState([KEYS.violations]);
-      showToast('گزارش تخلف پارکینگ برای بررسی هیئت مدیره و مدیریت ثبت شد.', 'success');
+      showToast('گزارش تخلف/مزاحمت برای بررسی هیئت مدیره و مدیریت ثبت شد.', 'success');
+    }
+
+    function isSuperAdmin() {
+      return currentSession && currentSession.role === 'complex_admin';
+    }
+
+    function updateAdminBadges() {
+      const pendingMgrReqs = managerRoleRequests.filter(r => r.status === 'pending').length;
+      const mgrBadge = document.getElementById('admin-pending-mgr-req-badge');
+      if (mgrBadge) {
+        mgrBadge.textContent = String(pendingMgrReqs);
+        mgrBadge.classList.toggle('hidden', pendingMgrReqs === 0);
+      }
+
+      const pendingDelReqs = pendingDeleteRequests.filter(r => r.status === 'pending').length;
+      const delBadge = document.getElementById('admin-pending-del-req-badge');
+      if (delBadge) {
+        delBadge.textContent = String(pendingDelReqs);
+        delBadge.classList.toggle('hidden', pendingDelReqs === 0);
+      }
     }
 
     function openAdminPanel() {
       hideAllViews();
       document.getElementById('view-admin').classList.remove('hidden');
 
-      const isSuper = currentSession.role === 'complex_admin';
+      const superMode = isSuperAdmin();
       document.querySelectorAll('.super-only').forEach(el => {
-        el.classList.toggle('hidden', !isSuper);
+        el.classList.toggle('hidden', !superMode);
       });
 
-      if (isSuper) {
+      const pill = document.getElementById('admin-access-pill');
+      if (superMode) {
         document.getElementById('admin-role-badge').textContent = 'مدیریت مجتمع';
-        document.getElementById('admin-scope-desc').textContent = 'دسترسی کامل بدون محدودیت به تمام بلوک‌ها، مدیران، نگهبانی، QRها، چت و آپدیت';
-        const pill = document.getElementById('admin-access-pill');
-        pill.textContent = 'مدیریت مجتمع (بدون محدودیت)';
+        document.getElementById('admin-scope-desc').textContent = 'دسترسی کامل به کل مجتمع، بلوک ۱ تا ۷، نگهبانی، QRکدها و چت';
+        pill.textContent = 'دسترسی کامل مجتمع';
         pill.className = 'text-xs px-3 py-1 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
       } else {
-        document.getElementById('admin-role-badge').textContent = `${currentSession.name} (مدیر ${currentSession.block})`;
-        document.getElementById('admin-scope-desc').textContent = `دسترسی محدود فقط به ${currentSession.block} (ساکنین، خودروها، چت و گزارش نگهبانی ${currentSession.block})`;
-        const pill = document.getElementById('admin-access-pill');
+        document.getElementById('admin-role-badge').textContent = currentSession.name;
+        document.getElementById('admin-scope-desc').textContent = `دسترسی محدود فقط به ${currentSession.block}`;
         pill.textContent = `محدود به ${currentSession.block}`;
         pill.className = 'text-xs px-3 py-1 rounded-full font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
       }
 
       document.getElementById('cfg-resident-message').value = complexSettings.residentMessage || '';
       document.getElementById('cfg-resident-rules').value = complexSettings.rulesText || DEFAULT_RULES_TEXT;
-
+      populateShiftBlockSelect();
       updateAdminBadges();
-      switchAdminTab(isSuper ? 'managers' : 'residents');
+
+      switchAdminTab(superMode ? 'managers' : 'residents');
       refreshIconsSafely();
     }
 
-    function updateAdminBadges() {
-      const mgrBadge = document.getElementById('admin-pending-mgr-req-badge');
-      if (mgrBadge) {
-        const pendingMgrCount = managerRoleRequests.filter(r => r.status === 'pending').length;
-        if (pendingMgrCount > 0) {
-          mgrBadge.textContent = String(pendingMgrCount);
-          mgrBadge.classList.remove('hidden');
-        } else {
-          mgrBadge.textContent = '';
-          mgrBadge.classList.add('hidden');
-        }
+    function switchAdminTab(tabName) {
+      if (!isSuperAdmin() && (tabName === 'managers' || tabName === 'qrcodes')) {
+        tabName = 'residents';
       }
 
-      const delBadge = document.getElementById('admin-pending-del-req-badge');
-      if (delBadge) {
-        const pendingDelCount = pendingDeleteRequests.filter(r => r.status === 'pending').length;
-        if (pendingDelCount > 0) {
-          delBadge.textContent = String(pendingDelCount);
-          delBadge.classList.remove('hidden');
-        } else {
-          delBadge.textContent = '';
-          delBadge.classList.add('hidden');
-        }
-      }
-    }
-
-    function switchAdminTab(tab) {
-      if (currentSession?.role !== 'complex_admin' && ['managers', 'qrcodes', 'update'].includes(tab)) {
-        tab = 'residents';
-      }
-
-      const tabs = ['managers', 'guards', 'residents', 'qrcodes', 'messages', 'update'];
-      tabs.forEach(t => {
+      ['managers', 'guards', 'residents', 'qrcodes', 'messages'].forEach(t => {
         const btn = document.getElementById(`atab-${t}`);
         const panel = document.getElementById(`apanel-${t}`);
         if (btn) {
-          const isActive = t === tab;
-          btn.className = `${btn.classList.contains('super-only') ? 'super-only ' : ''}flex-1 min-w-[90px] py-2 px-2.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 ${
-            isActive ? 'bg-amber-500 text-slate-950 font-black' : 'text-slate-300 hover:bg-slate-800'
-          }`;
+          btn.className = btn.className.replace(/bg-amber-500 text-slate-950 font-black/g, '').trim();
+          if (t === tabName) {
+            btn.className = `${btn.className.replace('text-slate-300', '').trim()} bg-amber-500 text-slate-950 font-black`;
+          } else if (!btn.className.includes('text-slate-300')) {
+            btn.className = `${btn.className} text-slate-300`;
+          }
         }
-        if (panel) panel.classList.toggle('hidden', t !== tab);
+        if (panel) panel.classList.toggle('hidden', t !== tabName);
       });
 
-      if (tab === 'managers') {
-        switchManagerSubTab(selectedManagerSubTab);
-      } else if (tab === 'guards') {
-        const defaultGuardSub = currentSession?.role === 'complex_admin' ? 'profile' : 'reports';
-        switchGuardSubTab(defaultGuardSub);
-      } else if (tab === 'residents') {
-        switchResidentSubTab(selectedResidentSubTab);
-      } else if (tab === 'qrcodes') {
+      if (tabName === 'managers') {
+        switchManagerSubTab(selectedManagerSubTab || 'list');
+      } else if (tabName === 'guards') {
+        switchGuardSubTab(isSuperAdmin() ? 'profile' : 'reports');
+      } else if (tabName === 'residents') {
+        switchResidentSubTab(selectedResidentSubTab || 'vehicle-reg');
+      } else if (tabName === 'qrcodes') {
         renderQrTabSections();
-      } else if (tab === 'messages') {
+      } else if (tabName === 'messages') {
         const subBar = document.getElementById('complex-messages-subtabs-bar');
-        if (subBar) subBar.classList.toggle('hidden', currentSession?.role !== 'complex_admin');
-        switchMessageSubTab(currentSession?.role === 'complex_admin' ? selectedMessageSubTab : 'chat');
-      } else if (tab === 'update') {
-        syncVersionBadge();
+        if (subBar) subBar.classList.toggle('hidden', !isSuperAdmin());
+        switchMessageSubTab(isSuperAdmin() ? (selectedMessageSubTab || 'chat') : 'chat');
       }
-
       refreshIconsSafely();
     }
 
-    function switchManagerSubTab(sub) {
-      selectedManagerSubTab = sub === 'report' ? 'report' : 'list';
+    function switchManagerSubTab(subTab) {
+      if (!isSuperAdmin()) return;
+      selectedManagerSubTab = subTab;
       const btnList = document.getElementById('msub-list');
       const btnReport = document.getElementById('msub-report');
       const panelList = document.getElementById('mpanel-list');
       const panelReport = document.getElementById('mpanel-report');
 
-      if (btnList) {
-        btnList.className = `px-3.5 py-2 rounded-xl text-xs ${
-          selectedManagerSubTab === 'list' ? 'font-black bg-amber-500 text-slate-950' : 'font-bold bg-slate-800 text-slate-300 hover:bg-slate-700'
-        }`;
-      }
-      if (btnReport) {
-        btnReport.className = `px-3.5 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 ${
-          selectedManagerSubTab === 'report' ? 'font-black bg-amber-500 text-slate-950' : 'font-bold bg-slate-800 text-slate-300 hover:bg-slate-700'
-        }`;
-      }
-      if (panelList) panelList.classList.toggle('hidden', selectedManagerSubTab !== 'list');
-      if (panelReport) panelReport.classList.toggle('hidden', selectedManagerSubTab !== 'report');
+      if (btnList) btnList.className = `px-3.5 py-2 rounded-xl text-xs ${subTab === 'list' ? 'font-black bg-amber-500 text-slate-950' : 'font-bold bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+      if (btnReport) btnReport.className = `px-3.5 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 ${subTab === 'report' ? 'font-black bg-amber-500 text-slate-950' : 'font-bold bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
 
-      if (selectedManagerSubTab === 'list') {
+      if (panelList) panelList.classList.toggle('hidden', subTab !== 'list');
+      if (panelReport) panelReport.classList.toggle('hidden', subTab !== 'report');
+
+      if (subTab === 'report') renderManagerReportsSubTab();
+      else {
         renderManagerRoleRequests();
         renderActiveBlockManagers();
-      } else {
-        renderManagerReportsSubTab();
+      }
+      updateAdminBadges();
+      refreshIconsSafely();
+    }
+
+    function renderManagerReportsSubTab() {
+      if (!isSuperAdmin()) return;
+      const delBox = document.getElementById('admin-pending-delete-requests-list');
+      const chgBox = document.getElementById('manager-resident-changes-log');
+      const authBox = document.getElementById('manager-auth-activity-log');
+
+      if (delBox) {
+        const pendingDels = pendingDeleteRequests.filter(r => r.status === 'pending');
+        if (pendingDels.length === 0) {
+          delBox.innerHTML = '<div class="text-slate-400">درخواست حذف فعالی از سوی مدیران بلوک ثبت نشده است.</div>';
+        } else {
+          delBox.innerHTML = pendingDels.map(r => `
+            <div class="rounded-xl bg-slate-950 border border-rose-500/40 p-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-bold text-white">${escapeHtmlText(r.residentName)} (${escapeHtmlText(r.block)} - واحد ${escapeHtmlText(r.unit)})</div>
+                <div class="text-[11px] text-rose-300 font-bold">دلیل مدیر (${escapeHtmlText(r.requestedBy)}): ${escapeHtmlText(r.reason)}</div>
+                <div class="text-[10px] text-slate-400 font-mono">حساب و QR غیرفعال شده • ${escapeHtmlText(r.createdAt)}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="approveResidentDeleteRequest('${r.id}')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-black text-[11px]">تایید و حذف کامل</button>
+                <button onclick="cancelResidentDeleteRequest('${r.id}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold text-[11px]">لغو حذف و فعال‌سازی</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      if (chgBox) {
+        const changeLogs = managerActivityLogs.filter(l => l.category === 'resident_change');
+        chgBox.innerHTML = changeLogs.length === 0
+          ? '<div class="text-slate-500">هنوز گزارشی از تغییرات ساکنین توسط مدیران ثبت نشده است.</div>'
+          : changeLogs.map(l => `
+              <div class="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-slate-200"><strong class="text-cyan-300">${escapeHtmlText(l.actorName)}</strong> (${escapeHtmlText(l.roleLabel)}): ${escapeHtmlText(l.detail)}</span>
+                <span class="font-mono text-[10px] text-slate-400">${escapeHtmlText(l.timeStr)}</span>
+              </div>
+            `).join('');
+      }
+
+      if (authBox) {
+        const authLogs = managerActivityLogs.filter(l => l.category === 'auth');
+        authBox.innerHTML = authLogs.length === 0
+          ? '<div class="text-slate-500">هنوز گزارشی از ورود و خروج مدیران ثبت نشده است.</div>'
+          : authLogs.map(l => `
+              <div class="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-slate-200"><strong class="text-amber-300">${escapeHtmlText(l.actorName)}</strong>: ${escapeHtmlText(l.detail)}</span>
+                <span class="font-mono text-[10px] text-slate-400">${escapeHtmlText(l.timeStr)}</span>
+              </div>
+            `).join('');
       }
     }
 
-    function switchMessageSubTab(sub) {
-      selectedMessageSubTab = sub === 'fixed' && currentSession?.role === 'complex_admin' ? 'fixed' : 'chat';
+    function switchMessageSubTab(subTab) {
+      if (!isSuperAdmin()) subTab = 'chat';
+      selectedMessageSubTab = subTab;
       const btnChat = document.getElementById('msgsub-chat');
       const btnFixed = document.getElementById('msgsub-fixed');
       const panelChat = document.getElementById('msgpanel-chat');
       const panelFixed = document.getElementById('msgpanel-fixed');
 
-      if (btnChat) {
-        btnChat.className = `px-3.5 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 ${
-          selectedMessageSubTab === 'chat' ? 'font-black bg-cyan-500 text-slate-950' : 'font-bold bg-slate-800 text-slate-300 hover:bg-slate-700'
-        }`;
-      }
-      if (btnFixed) {
-        btnFixed.className = `px-3.5 py-2 rounded-xl text-xs ${
-          selectedMessageSubTab === 'fixed' ? 'font-black bg-amber-500 text-slate-950' : 'font-bold bg-slate-800 text-slate-300 hover:bg-slate-700'
-        }`;
-      }
-      if (panelChat) panelChat.classList.toggle('hidden', selectedMessageSubTab !== 'chat');
-      if (panelFixed) panelFixed.classList.toggle('hidden', selectedMessageSubTab !== 'fixed');
+      if (btnChat) btnChat.className = `px-3.5 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 ${subTab === 'chat' ? 'font-black bg-cyan-500 text-slate-950' : 'font-bold bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+      if (btnFixed) btnFixed.className = `px-3.5 py-2 rounded-xl text-xs ${subTab === 'fixed' ? 'font-black bg-amber-500 text-slate-950' : 'font-bold bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
 
-      if (selectedMessageSubTab === 'chat') {
+      if (panelChat) panelChat.classList.toggle('hidden', subTab !== 'chat');
+      if (panelFixed) panelFixed.classList.toggle('hidden', !isSuperAdmin() || subTab !== 'fixed');
+
+      if (subTab === 'chat') {
         renderAdminChatSections();
       }
-    }
-
-    function switchGuardSubTab(sub) {
-      if (currentSession?.role !== 'complex_admin' && sub === 'profile') sub = 'reports';
-      const subs = ['profile', 'reports', 'leaves'];
-      subs.forEach(s => {
-        const btn = document.getElementById(`gsub-${s}`);
-        const panel = document.getElementById(`gpanel-${s}`);
-        if (btn) {
-          const isActive = s === sub;
-          btn.className = `${btn.classList.contains('super-only') ? 'super-only ' : ''}px-3.5 py-2 rounded-xl text-xs ${
-            isActive ? 'font-black bg-cyan-500 text-slate-950' : 'font-bold bg-slate-800 text-slate-300 hover:bg-slate-700'
-          }`;
-        }
-        if (panel) panel.classList.toggle('hidden', s !== sub);
-      });
-
-      if (sub === 'profile') renderGuardsAdmin();
-      else if (sub === 'leaves') renderAdminGuardLeaves();
-      else renderAdminPatrolAndViolations();
-    }
-
-    function switchResidentSubTab(sub) {
-      selectedResidentSubTab = sub === 'blocks' ? 'blocks' : 'vehicle-reg';
-      const btnReg = document.getElementById('rsub-vehicle-reg');
-      const btnBlocks = document.getElementById('rsub-blocks');
-      const panelReg = document.getElementById('rpanel-vehicle-reg');
-      const panelBlocks = document.getElementById('rpanel-blocks');
-
-      if (btnReg) {
-        btnReg.className = `flex-1 min-w-[120px] py-2 px-3 rounded-xl text-xs ${
-          selectedResidentSubTab === 'vehicle-reg' ? 'font-black bg-cyan-500 text-slate-950' : 'font-bold bg-slate-900 text-slate-300 hover:bg-slate-800'
-        }`;
-      }
-      if (btnBlocks) {
-        btnBlocks.className = `flex-1 min-w-[120px] py-2 px-3 rounded-xl text-xs ${
-          selectedResidentSubTab === 'blocks' ? 'font-black bg-amber-500 text-slate-950' : 'font-bold bg-slate-900 text-slate-300 hover:bg-slate-800'
-        }`;
-      }
-
-      if (panelReg) panelReg.classList.toggle('hidden', selectedResidentSubTab !== 'vehicle-reg');
-      if (panelBlocks) panelBlocks.classList.toggle('hidden', selectedResidentSubTab !== 'blocks');
-
-      if (selectedResidentSubTab === 'blocks') renderBlocksResidentsManagement();
-      else renderAdminResidents();
+      refreshIconsSafely();
     }
 
     function renderManagerRoleRequests() {
-      const listEl = document.getElementById('manager-role-requests-list');
-      if (!listEl) return;
-
+      const box = document.getElementById('manager-role-requests-list');
+      if (!box || !isSuperAdmin()) return;
       const pending = managerRoleRequests.filter(r => r.status === 'pending');
+
       if (pending.length === 0) {
-        listEl.innerHTML = '<div class="text-xs text-slate-500 bg-slate-950 border border-slate-800 rounded-xl p-3">درخواست مدیر شدن بلوک در انتظار بررسی وجود ندارد.</div>';
+        box.innerHTML = '<div class="rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs text-slate-500">درخواست جدیدی برای مدیر شدن بلوک ثبت نشده است.</div>';
         return;
       }
 
-      listEl.innerHTML = pending.map(req => `
-        <div class="rounded-xl bg-slate-950 border border-purple-500/40 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      box.innerHTML = pending.map(req => `
+        <div class="rounded-xl bg-slate-950 border border-purple-500/35 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div class="space-y-1">
-            <div class="font-black text-white">${escapeHtmlText(req.ownerName)} — <span class="text-purple-300">${escapeHtmlText(req.block)} (واحد ${escapeHtmlText(req.unit)})</span></div>
-            <div class="text-[11px] text-slate-400">تماس: ${formatPhoneLink(req.phone)} • کاربری: <span class="font-mono text-cyan-300">${escapeHtmlText(req.username)}</span> • زمان: <span class="font-mono">${escapeHtmlText(req.createdAt)}</span></div>
+            <div class="font-black text-white text-sm">${escapeHtmlText(req.ownerName)} — <span class="text-amber-300">${escapeHtmlText(req.block)} (واحد ${escapeHtmlText(req.unit)})</span></div>
+            <div class="text-[11px] text-slate-300">شماره تماس: ${formatPhoneLink(req.phone)} • نام کاربری: <span class="font-mono text-cyan-300">${escapeHtmlText(req.username)}</span></div>
+            <div class="text-[10px] text-slate-400 font-mono">زمان درخواست: ${escapeHtmlText(req.createdAt || '')}</div>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="approveManagerRoleRequest('${req.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black">
-              تایید مدیر بلوک
-            </button>
-            <button onclick="rejectManagerRoleRequest('${req.id}')" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold">
-              حذف درخواست
-            </button>
+            <button onclick="approveManagerRoleRequest('${req.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">تایید</button>
+            <button onclick="rejectManagerRoleRequest('${req.id}')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs">حذف</button>
           </div>
         </div>
       `).join('');
     }
 
-    function renderActiveBlockManagers() {
-      const listEl = document.getElementById('active-block-managers-list');
-      if (!listEl) return;
-
-      if (blockManagers.length === 0) {
-        listEl.innerHTML = '<div class="text-xs text-slate-500 bg-slate-950 border border-slate-800 rounded-xl p-3">هنوز مدیر بلوکی منصوب نشده است.</div>';
-        return;
-      }
-
-      listEl.innerHTML = blockManagers.map(bm => {
-        const unitRec = residentsVehicles.find(r => r.deleted !== true && ((bm.unitId && r.id === bm.unitId) || (r.block === bm.block && r.username === bm.username)));
-        const phoneStr = bm.phone || unitRec?.phone || '';
-        const unitNum = bm.unit || unitRec?.unit || '—';
-
-        return `
-          <div class="rounded-xl bg-slate-950 border border-cyan-500/30 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div class="space-y-1">
-              <div class="font-black text-white">${escapeHtmlText(bm.name)} — <span class="text-cyan-300">مدیر ${escapeHtmlText(bm.block)}</span> <span class="text-[11px] text-slate-400">(واحد ${escapeHtmlText(unitNum)})</span></div>
-              <div class="text-[11px] text-slate-400">
-                تماس: ${formatPhoneLink(phoneStr)} • نام کاربری: <span class="font-mono text-amber-300">${escapeHtmlText(bm.username)}</span>
-              </div>
-              <div class="text-[11px] text-slate-500">شناسه: <span class="font-mono">${escapeHtmlText(bm.id)}</span></div>
-            </div>
-            <button onclick="removeActiveBlockManager('${bm.id}')" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold">
-              حذف از مدیر
-            </button>
-          </div>
-        `;
-      }).join('');
-    }
-
     function approveManagerRoleRequest(reqId) {
+      if (!isSuperAdmin()) return;
       const req = managerRoleRequests.find(r => r.id === reqId);
       if (!req) return;
 
-      req.status = 'approved';
-      const unitRec = residentsVehicles.find(r => r.id === req.unitId && r.deleted !== true);
-      const existing = blockManagers.find(m => m.block === req.block);
-      if (existing) {
-        existing.unitId = req.unitId;
-        existing.unit = req.unit;
-        existing.name = req.ownerName;
-        existing.phone = req.phone || unitRec?.phone || '';
-        existing.username = req.username;
-        existing.password = req.password;
-        existing.approvedByComplex = true;
-        existing.panelActive = true;
-      } else {
-        blockManagers.push({
-          id: `BM_${Date.now()}`,
-          unitId: req.unitId,
-          block: req.block,
-          unit: req.unit,
-          name: req.ownerName,
-          phone: req.phone || unitRec?.phone || '',
-          username: req.username,
-          password: req.password,
-          approvedByComplex: true,
-          panelActive: true
-        });
-      }
+      const existingIdx = blockManagers.findIndex(m => m.block === req.block);
+      const newMgr = {
+        id: existingIdx >= 0 ? blockManagers[existingIdx].id : `BM_${Date.now()}`,
+        unitId: req.unitId,
+        block: req.block,
+        unit: req.unit,
+        name: req.ownerName,
+        phone: req.phone,
+        username: req.username,
+        password: req.password,
+        approvedByComplex: true,
+        panelActive: true,
+        appointedAt: `${getFaDate()} ${getTimeHM()}`
+      };
 
-      recordManagerActivity('role', 'مدیریت مجتمع', 'مدیریت مجتمع', `انتصاب ${req.ownerName} به‌عنوان مدیر ${req.block}`);
-      saveState([KEYS.managerRequests, KEYS.blockMgrs, KEYS.managerLogs]);
+      if (existingIdx >= 0) blockManagers[existingIdx] = newMgr;
+      else blockManagers.push(newMgr);
+
+      req.status = 'approved';
+      saveState([KEYS.blockMgrs, KEYS.managerRequests]);
       renderManagerRoleRequests();
       renderActiveBlockManagers();
       updateAdminBadges();
-      showToast(`${req.ownerName} به‌عنوان مدیر ${req.block} تایید و ثبت شد.`, 'success');
+      showToast(`${req.ownerName} به‌عنوان مدیر ${req.block} تایید و منصوب شد.`, 'success');
     }
 
     function rejectManagerRoleRequest(reqId) {
+      if (!isSuperAdmin()) return;
       const req = managerRoleRequests.find(r => r.id === reqId);
       if (!req) return;
 
@@ -5050,157 +4930,165 @@
       residentSystemNotices.unshift({
         id: `RNOT_${Date.now()}`,
         unitId: req.unitId,
-        title: `با عرض پوزش شما به عنوان مدیریت انتخاب نشدید (${req.block})`,
+        title: `با عرض پوزش شما به عنوان مدیریت (${req.block}) انتخاب نشدید`,
         createdAt: `${getFaDate()} ${getTimeHM()}`
       });
 
       saveState([KEYS.managerRequests, KEYS.residentNotices]);
       renderManagerRoleRequests();
       updateAdminBadges();
-      showToast('درخواست حذف شد و پیام اطلاع‌رسانی برای مالک ارسال گردید.', 'info');
+      showToast('درخواست حذف شد و پیام اطلاع‌رسانی برای ساکن ارسال گردید.', 'info');
     }
 
-    function removeActiveBlockManager(mgrId) {
-      const bm = blockManagers.find(m => m.id === mgrId);
-      if (!bm) return;
+    function renderActiveBlockManagers() {
+      const box = document.getElementById('active-block-managers-list');
+      if (!box || !isSuperAdmin()) return;
 
-      blockManagers = blockManagers.filter(m => m.id !== mgrId);
-      if (bm.unitId) {
-        residentSystemNotices.unshift({
-          id: `RNOT_REM_${Date.now()}`,
-          unitId: bm.unitId,
-          title: `سمت مدیریت ${bm.block} برای حساب شما توسط مدیریت مجتمع لغو شد.`,
-          createdAt: `${getFaDate()} ${getTimeHM()}`
-        });
-      }
-
-      recordManagerActivity('role', 'مدیریت مجتمع', 'مدیریت مجتمع', `لغو سمت مدیریت ${bm.block} برای ${bm.name}`);
-      saveState([KEYS.blockMgrs, KEYS.residentNotices, KEYS.managerLogs]);
-      renderActiveBlockManagers();
-      updateAdminBadges();
-      showToast(`${bm.name} از مدیریت ${bm.block} حذف شد.`, 'info');
-    }
-
-    function renderManagerReportsSubTab() {
-      const delListEl = document.getElementById('admin-pending-delete-requests-list');
-      const changesEl = document.getElementById('manager-resident-changes-log');
-      const authEl = document.getElementById('manager-auth-activity-log');
-
-      if (delListEl) {
-        const pendingDel = pendingDeleteRequests.filter(d => d.status === 'pending');
-        if (pendingDel.length === 0) {
-          delListEl.innerHTML = '<div class="text-slate-400">درخواست حذف ساکن در انتظار تایید وجود ندارد.</div>';
-        } else {
-          delListEl.innerHTML = pendingDel.map(d => `
-            <div class="rounded-xl bg-slate-950 border border-rose-500/40 p-3 flex flex-wrap items-center justify-between gap-2">
-              <div class="space-y-0.5">
-                <div class="font-bold text-white">${escapeHtmlText(d.residentName)} — <span class="text-amber-300">${escapeHtmlText(d.block)} واحد ${escapeHtmlText(d.unit)}</span></div>
-                <div class="text-[11px] text-rose-200">دلیل حذف: <strong>${escapeHtmlText(d.reason)}</strong></div>
-                <div class="text-[10px] text-slate-400">درخواست‌دهنده: ${escapeHtmlText(d.requestedBy)} • <span class="font-mono">${escapeHtmlText(d.createdAt)}</span></div>
-              </div>
-              <div class="flex items-center gap-2">
-                <button onclick="confirmFinalDeleteResident('${d.id}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black">
-                  تایید حذف نهایی
-                </button>
-                <button onclick="cancelDeleteRequestAndReactivate('${d.id}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold">
-                  لغو حذف و فعال‌سازی
-                </button>
-              </div>
-            </div>
-          `).join('');
-        }
-      }
-
-      if (changesEl) {
-        const resLogs = managerActivityLogs.filter(l => l.category === 'resident');
-        changesEl.innerHTML = resLogs.length === 0
-          ? '<div class="text-slate-500">هنوز تغییری روی ساکنین ثبت نشده است.</div>'
-          : resLogs.map(l => `
-              <div class="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-                <div><strong class="text-cyan-300">${escapeHtmlText(l.actorName)}</strong> (${escapeHtmlText(l.roleLabel)}): <span class="text-slate-200">${escapeHtmlText(l.detail)}</span></div>
-                <span class="font-mono text-[10px] text-slate-400">${escapeHtmlText(l.timeStr)}</span>
-              </div>
-            `).join('');
-      }
-
-      if (authEl) {
-        const authLogs = managerActivityLogs.filter(l => l.category === 'auth');
-        authEl.innerHTML = authLogs.length === 0
-          ? '<div class="text-slate-500">هنوز ورود یا خروجی از مدیران ثبت نشده است.</div>'
-          : authLogs.map(l => `
-              <div class="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-                <div><strong class="text-amber-300">${escapeHtmlText(l.actorName)}</strong>: <span class="text-slate-200">${escapeHtmlText(l.detail)}</span></div>
-                <span class="font-mono text-[10px] text-slate-400">${escapeHtmlText(l.timeStr)}</span>
-              </div>
-            `).join('');
-      }
-    }
-
-    function renderGuardsAdmin() {
-      const listEl = document.getElementById('guards-list-admin');
-      if (!listEl) return;
-
-      if (guardsList.length === 0) {
-        listEl.innerHTML = '<div class="text-xs text-slate-500">نگهبانی ثبت نشده است.</div>';
+      if (blockManagers.length === 0) {
+        box.innerHTML = '<div class="rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs text-slate-500">هنوز مدیر بلوکی منصوب نشده است.</div>';
         return;
       }
 
-      listEl.innerHTML = guardsList.map(g => {
-        const displayName = g.fullName || `${g.firstName || ''} ${g.lastName || ''}`.trim() || 'نگهبان';
+      box.innerHTML = blockManagers.map(bm => `
+        <div class="rounded-xl bg-slate-950 border border-cyan-500/30 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="space-y-1">
+            <div class="font-black text-white text-sm">${escapeHtmlText(bm.name)} — <span class="text-cyan-300">${escapeHtmlText(bm.block)}${bm.unit ? ` (واحد ${escapeHtmlText(bm.unit)})` : ''}</span></div>
+            <div class="text-[11px] text-slate-300">شماره تماس: ${formatPhoneLink(bm.phone)} • نام کاربری: <span class="font-mono text-amber-300">${escapeHtmlText(bm.username)}</span></div>
+            <div class="text-[10px] text-slate-400 font-mono">تاریخ انتصاب: ${escapeHtmlText(bm.appointedAt || '—')}</div>
+          </div>
+          <button onclick="removeBlockManagerRole('${bm.id}')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs">حذف از مدیر</button>
+        </div>
+      `).join('');
+    }
+
+    function removeBlockManagerRole(mgrId) {
+      if (!isSuperAdmin()) return;
+      const bm = blockManagers.find(m => m.id === mgrId);
+      if (!bm) return;
+      blockManagers = blockManagers.filter(m => m.id !== mgrId);
+      saveState([KEYS.blockMgrs]);
+      renderActiveBlockManagers();
+      showToast(`سمت مدیریت ${bm.name} در ${bm.block} لغو شد.`, 'info');
+    }
+
+    function switchGuardSubTab(subTab) {
+      if (!isSuperAdmin() && subTab === 'profile') subTab = 'reports';
+      const btnProf = document.getElementById('gsub-profile');
+      const btnRep = document.getElementById('gsub-reports');
+      const btnLea = document.getElementById('gsub-leaves');
+      const panProf = document.getElementById('gpanel-profile');
+      const panRep = document.getElementById('gpanel-reports');
+      const panLea = document.getElementById('gpanel-leaves');
+
+      if (btnProf) btnProf.className = `super-only px-3.5 py-2 rounded-xl text-xs font-bold ${subTab === 'profile' ? 'bg-cyan-500 text-slate-950 font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+      if (btnRep) btnRep.className = `px-3.5 py-2 rounded-xl text-xs font-bold ${subTab === 'reports' ? 'bg-cyan-500 text-slate-950 font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+      if (btnLea) btnLea.className = `px-3.5 py-2 rounded-xl text-xs font-bold ${subTab === 'leaves' ? 'bg-cyan-500 text-slate-950 font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+
+      if (panProf) panProf.classList.toggle('hidden', !isSuperAdmin() || subTab !== 'profile');
+      if (panRep) panRep.classList.toggle('hidden', subTab !== 'reports');
+      if (panLea) panLea.classList.toggle('hidden', subTab !== 'leaves');
+
+      if (subTab === 'profile') renderGuardsAdmin();
+      else if (subTab === 'reports') renderAdminPatrolAndViolations();
+      else if (subTab === 'leaves') renderAdminGuardLeaves();
+    }
+
+    function renderAdminGuardLeaves() {
+      const box = document.getElementById('admin-guard-leaves-list');
+      if (!box) return;
+
+      const isBlockMgr = currentSession?.role === 'block_admin';
+      const myBlock = currentSession?.block;
+
+      if (guardLeavesList.length === 0) {
+        box.innerHTML = '<div class="rounded-xl bg-slate-950 border border-slate-800 p-3 text-slate-500">درخواست مرخصی نگهبانی ثبت نشده است.</div>';
+        return;
+      }
+
+      box.innerHTML = guardLeavesList.map(lv => {
+        const votes = lv.blockVotes || {};
+        let approveCount = 0;
+        let rejectCount = 0;
+        BLOCKS.forEach(b => {
+          if (votes[b] === 'approve') approveCount++;
+          else if (votes[b] === 'reject') rejectCount++;
+        });
+
+        let blocksConsensusHtml = '<span class="text-slate-400">در انتظار رای بلوک‌ها</span>';
+        if (approveCount > rejectCount) blocksConsensusHtml = `<span class="text-emerald-300 font-bold">موافقت بلوک‌ها (${approveCount} موافق از ${BLOCKS.length})</span>`;
+        else if (rejectCount > approveCount) blocksConsensusHtml = `<span class="text-rose-300 font-bold">مخالفت بلوک‌ها (${rejectCount} مخالف از ${BLOCKS.length})</span>`;
+        else if (approveCount > 0 || rejectCount > 0) blocksConsensusHtml = `<span class="text-amber-300 font-bold">مساوی (${approveCount} موافق / ${rejectCount} مخالف)</span>`;
+
+        const finalBadge = lv.finalStatus === 'approved'
+          ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">✅ تایید نهایی مدیریت</span>'
+          : lv.finalStatus === 'rejected'
+          ? '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">❌ رد نهایی مدیریت</span>'
+          : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">⏳ در انتظار تایید مدیریت</span>';
+
+        const hoursTxt = lv.leaveType === 'daily' ? 'مرخصی روزانه (تمام شیفت)' : `ساعت‌ها: ${(lv.hours || []).join('، ')}`;
+        const myVote = isBlockMgr ? (votes[myBlock] || null) : null;
+
         return `
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="space-y-0.5">
-              <div class="font-bold text-white">${escapeHtmlText(displayName)} • <span class="text-cyan-300">${getShiftTitle(g.shift)}</span></div>
-              <div class="text-[11px] text-slate-400">
-                کاربری: <span class="font-mono text-amber-300">${escapeHtmlText(g.username)}</span> • کد ملی: <span class="font-mono">${escapeHtmlText(g.nationalId || '—')}</span> • تماس: ${formatPhoneLink(g.phone)}
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <strong class="text-white text-sm">${escapeHtmlText(lv.guardName)}</strong> •
+                <span class="text-cyan-300">${getShiftTitle(lv.shift)}</span> •
+                <span class="font-mono text-amber-300">${escapeHtmlText(lv.date)}</span>
               </div>
-              <div class="text-[11px] text-slate-400">کد پستی: <span class="font-mono">${escapeHtmlText(g.postalCode || '—')}</span> • آدرس: ${escapeHtmlText(g.address || '—')}</div>
+              ${finalBadge}
             </div>
-            <div class="flex items-center gap-2">
-              <button onclick="startEditGuard('${g.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold">ویرایش</button>
-              <button onclick="toggleGuardActive('${g.id}')" class="px-2.5 py-1 rounded-lg ${g.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'} font-bold">
-                ${g.active ? 'فعال' : 'غیرفعال'}
-              </button>
-              <button onclick="deleteGuardAccount('${g.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold">حذف</button>
-            </div>
+            <div class="text-amber-200 font-mono text-[11px]">${hoursTxt}</div>
+            <div class="text-slate-300 text-[11px]">دلیل: ${escapeHtmlText(lv.reason)}</div>
+            <div class="text-[11px]">وضعیت رای مدیران بلوک: ${blocksConsensusHtml}</div>
+
+            ${isBlockMgr ? `
+              <div class="flex items-center gap-4 pt-2 border-t border-slate-800">
+                <label class="flex items-center gap-1.5 text-emerald-300 font-bold cursor-pointer select-none">
+                  <input type="checkbox" ${myVote === 'approve' ? 'checked' : ''} onchange="setBlockGuardLeaveVote('${lv.id}', 'approve', this.checked)" class="w-4 h-4 rounded accent-emerald-500">
+                  <span>✓ موافق (${myBlock})</span>
+                </label>
+                <label class="flex items-center gap-1.5 text-rose-300 font-bold cursor-pointer select-none">
+                  <input type="checkbox" ${myVote === 'reject' ? 'checked' : ''} onchange="setBlockGuardLeaveVote('${lv.id}', 'reject', this.checked)" class="w-4 h-4 rounded accent-rose-500">
+                  <span>✕ مخالف (${myBlock})</span>
+                </label>
+              </div>
+            ` : ''}
+
+            ${isSuperAdmin() ? `
+              <div class="flex items-center gap-2 pt-2 border-t border-slate-800">
+                <button onclick="setFinalGuardLeaveStatus('${lv.id}', 'approved')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">تایید نهایی مدیریت</button>
+                <button onclick="setFinalGuardLeaveStatus('${lv.id}', 'rejected')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-black text-xs">رد درخواست</button>
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('');
     }
 
-    function startEditGuard(guardId) {
-      const g = guardsList.find(x => x.id === guardId);
-      if (!g) return;
-      editingGuardId = g.id;
-      const parts = String(g.fullName || '').trim().split(/\s+/);
-      document.getElementById('new-guard-firstname').value = g.firstName || parts[0] || '';
-      document.getElementById('new-guard-lastname').value = g.lastName || parts.slice(1).join(' ') || '';
-      document.getElementById('new-guard-nid').value = g.nationalId || '';
-      document.getElementById('new-guard-phone').value = g.phone || '';
-      document.getElementById('new-guard-postal').value = g.postalCode || '';
-      document.getElementById('new-guard-shift').value = g.shift || 'day';
-      document.getElementById('new-guard-address').value = g.address || '';
-      document.getElementById('new-guard-user').value = g.username || '';
-      document.getElementById('new-guard-pass').value = g.password || '';
-
-      document.getElementById('guard-form-heading').textContent = `ویرایش مشخصات نگهبان: ${g.fullName || g.username}`;
-      document.getElementById('guard-submit-btn').textContent = 'ذخیره تغییرات نگهبان';
-      document.getElementById('guard-cancel-edit-btn').classList.remove('hidden');
+    function setBlockGuardLeaveVote(leaveId, voteType, checked) {
+      if (currentSession?.role !== 'block_admin') return;
+      const lv = guardLeavesList.find(x => x.id === leaveId);
+      if (!lv) return;
+      if (!lv.blockVotes) lv.blockVotes = {};
+      lv.blockVotes[currentSession.block] = checked ? voteType : null;
+      saveState([KEYS.guardLeaves]);
+      renderAdminGuardLeaves();
+      showToast(`رای ${currentSession.block} برای مرخصی ثبت شد.`, 'success');
     }
 
-    function cancelEditGuard() {
-      editingGuardId = null;
-      ['new-guard-firstname', 'new-guard-lastname', 'new-guard-nid', 'new-guard-phone', 'new-guard-postal', 'new-guard-address', 'new-guard-user', 'new-guard-pass'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = '';
-      });
-      document.getElementById('new-guard-shift').value = 'day';
-      document.getElementById('guard-form-heading').textContent = 'افزودن یا ویرایش نگهبانان (مشخصات کامل)';
-      document.getElementById('guard-submit-btn').textContent = 'افزودن نگهبان';
-      document.getElementById('guard-cancel-edit-btn').classList.add('hidden');
+    function setFinalGuardLeaveStatus(leaveId, finalStatus) {
+      if (!isSuperAdmin()) return;
+      const lv = guardLeavesList.find(x => x.id === leaveId);
+      if (!lv) return;
+      lv.finalStatus = finalStatus;
+      saveState([KEYS.guardLeaves]);
+      renderAdminGuardLeaves();
+      showToast(finalStatus === 'approved' ? 'مرخصی نگهبان تایید نهایی شد و ساعت‌ها از نوبت حذف گردید.' : 'درخواست مرخصی رد شد.', 'info');
     }
 
     function saveGuardForm() {
+      if (!isSuperAdmin()) return;
       const firstName = document.getElementById('new-guard-firstname').value.trim();
       const lastName = document.getElementById('new-guard-lastname').value.trim();
       const nationalId = normalizeDigits(document.getElementById('new-guard-nid').value);
@@ -5212,19 +5100,15 @@
       const password = document.getElementById('new-guard-pass').value.trim();
 
       if (!firstName || !lastName || !nationalId || !phone || !postalCode || !address || !username || !password) {
-        showToast('تمامی فیلدهای مشخصات نگهبان را کامل وارد کنید.', 'warning');
+        showToast('تمام فیلدهای مشخصات نگهبان، نام کاربری و رمز عبور الزامی است.', 'warning');
         return;
       }
       if (!/^\d{10}$/.test(nationalId)) {
-        showToast('کد ملی باید دقیقاً ۱۰ رقم عدد باشد.', 'warning');
-        return;
-      }
-      if (!/^\d{10,11}$/.test(phone)) {
-        showToast('شماره تماس باید معتبر باشد.', 'warning');
+        showToast('کد ملی باید دقیقاً ۱۰ رقم عددی باشد.', 'warning');
         return;
       }
       if (!/^\d{10}$/.test(postalCode)) {
-        showToast('کد پستی باید دقیقاً ۱۰ رقم عدد باشد.', 'warning');
+        showToast('کد پستی باید دقیقاً ۱۰ رقم عددی باشد.', 'warning');
         return;
       }
       const pwErr = validatePasswordStrength(password);
@@ -5232,441 +5116,446 @@
         showToast(pwErr, 'warning');
         return;
       }
+      if (guardsList.some(g => g.username === username && g.id !== editingGuardId)) {
+        showToast('این نام کاربری قبلاً برای نگهبان دیگری ثبت شده است.', 'warning');
+        return;
+      }
 
       const fullName = `${firstName} ${lastName}`.trim();
 
       if (editingGuardId) {
         const g = guardsList.find(x => x.id === editingGuardId);
-        if (!g) return;
-        if (guardsList.some(x => x.id !== g.id && x.username === username)) {
-          showToast('این نام کاربری قبلاً برای نگهبان دیگری ثبت شده است.', 'warning');
-          return;
+        if (g) {
+          g.firstName = firstName;
+          g.lastName = lastName;
+          g.fullName = fullName;
+          g.nationalId = nationalId;
+          g.phone = phone;
+          g.postalCode = postalCode;
+          g.address = address;
+          g.shift = shift;
+          g.username = username;
+          g.password = password;
         }
-        g.firstName = firstName;
-        g.lastName = lastName;
-        g.fullName = fullName;
-        g.nationalId = nationalId;
-        g.phone = phone;
-        g.postalCode = postalCode;
-        g.address = address;
-        g.shift = shift;
-        g.username = username;
-        g.password = password;
-        saveState([KEYS.guards]);
-        cancelEditGuard();
-        renderGuardsAdmin();
-        showToast('اطلاعات نگهبان ویرایش و ذخیره شد.', 'success');
-        return;
+        editingGuardId = null;
+        document.getElementById('guard-form-heading').textContent = 'افزودن یا ویرایش نگهبانان (مشخصات کامل)';
+        document.getElementById('guard-submit-btn').textContent = 'افزودن نگهبان';
+        document.getElementById('guard-cancel-edit-btn').classList.add('hidden');
+        showToast('مشخصات نگهبان ویرایش شد.', 'success');
+      } else {
+        guardsList.push({
+          id: `G_${Date.now()}`,
+          firstName,
+          lastName,
+          fullName,
+          nationalId,
+          phone,
+          postalCode,
+          address,
+          shift,
+          username,
+          password,
+          active: true
+        });
+        showToast('نگهبان جدید با مشخصات کامل اضافه شد.', 'success');
       }
 
-      if (guardsList.some(x => x.username === username)) {
-        showToast('این نام کاربری قبلاً ثبت شده است.', 'warning');
-        return;
-      }
-
-      guardsList.push({
-        id: `G_${Date.now()}`,
-        firstName,
-        lastName,
-        fullName,
-        nationalId,
-        phone,
-        postalCode,
-        address,
-        shift,
-        username,
-        password,
-        active: true
+      ['new-guard-firstname', 'new-guard-lastname', 'new-guard-nid', 'new-guard-phone', 'new-guard-postal', 'new-guard-address', 'new-guard-user', 'new-guard-pass'].forEach(id => {
+        document.getElementById(id).value = '';
       });
-
-      cancelEditGuard();
       saveState([KEYS.guards]);
       renderGuardsAdmin();
-      showToast('نگهبان جدید با مشخصات کامل اضافه شد.', 'success');
     }
 
-    function toggleGuardActive(id) {
-      const g = guardsList.find(x => x.id === id);
+    function startEditGuard(guardId) {
+      if (!isSuperAdmin()) return;
+      const g = guardsList.find(x => x.id === guardId);
+      if (!g) return;
+      editingGuardId = guardId;
+      const nameParts = (g.fullName || '').split(/\s+/);
+      document.getElementById('new-guard-firstname').value = g.firstName || nameParts[0] || '';
+      document.getElementById('new-guard-lastname').value = g.lastName || nameParts.slice(1).join(' ') || '';
+      document.getElementById('new-guard-nid').value = g.nationalId || '';
+      document.getElementById('new-guard-phone').value = g.phone || '';
+      document.getElementById('new-guard-postal').value = g.postalCode || '';
+      document.getElementById('new-guard-address').value = g.address || '';
+      document.getElementById('new-guard-shift').value = g.shift || 'day';
+      document.getElementById('new-guard-user').value = g.username || '';
+      document.getElementById('new-guard-pass').value = g.password || '';
+      document.getElementById('guard-form-heading').textContent = `ویرایش نگهبان: ${g.fullName || ''}`;
+      document.getElementById('guard-submit-btn').textContent = 'ذخیره ویرایش نگهبان';
+      document.getElementById('guard-cancel-edit-btn').classList.remove('hidden');
+    }
+
+    function cancelEditGuard() {
+      editingGuardId = null;
+      ['new-guard-firstname', 'new-guard-lastname', 'new-guard-nid', 'new-guard-phone', 'new-guard-postal', 'new-guard-address', 'new-guard-user', 'new-guard-pass'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('guard-form-heading').textContent = 'افزودن یا ویرایش نگهبانان (مشخصات کامل)';
+      document.getElementById('guard-submit-btn').textContent = 'افزودن نگهبان';
+      document.getElementById('guard-cancel-edit-btn').classList.add('hidden');
+    }
+
+    function renderGuardsAdmin() {
+      const box = document.getElementById('guards-list-admin');
+      if (!box) return;
+      box.innerHTML = guardsList.map(g => `
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="space-y-1">
+            <div>
+              <strong class="text-white text-sm">${escapeHtmlText(g.fullName || `${g.firstName || ''} ${g.lastName || ''}`)}</strong>
+              <span class="text-cyan-300 mr-1">(${getShiftTitle(g.shift)})</span>
+              <span class="mr-2 ${g.active ? 'text-emerald-400' : 'text-rose-400'} font-bold">${g.active ? '• فعال' : '• غیرفعال'}</span>
+            </div>
+            <div class="text-[11px] text-slate-300">
+              کد ملی: <span class="font-mono text-amber-300">${escapeHtmlText(g.nationalId || '—')}</span> •
+              تماس: ${formatPhoneLink(g.phone)} •
+              کد پستی: <span class="font-mono text-cyan-300">${escapeHtmlText(g.postalCode || '—')}</span>
+            </div>
+            <div class="text-[11px] text-slate-400">آدرس: ${escapeHtmlText(g.address || '—')}</div>
+            <div class="text-[11px] font-mono text-slate-400">کاربر: ${escapeHtmlText(g.username)} | رمز: ${escapeHtmlText(g.password)}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="startEditGuard('${g.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 font-bold">ویرایش</button>
+            <button onclick="toggleGuardActive('${g.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-cyan-300 font-bold">${g.active ? 'غیرفعال' : 'فعال'}</button>
+            <button onclick="deleteGuard('${g.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-950 text-rose-300 font-bold">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleGuardActive(guardId) {
+      if (!isSuperAdmin()) return;
+      const g = guardsList.find(x => x.id === guardId);
       if (!g) return;
       g.active = !g.active;
       saveState([KEYS.guards]);
       renderGuardsAdmin();
+      showToast('وضعیت نگهبان تغییر کرد.', 'info');
     }
 
-    function deleteGuardAccount(id) {
-      const g = guardsList.find(x => x.id === id);
-      if (!g) return;
-      guardsList = guardsList.filter(x => x.id !== id);
-      if (editingGuardId === id) cancelEditGuard();
+    function deleteGuard(guardId) {
+      if (!isSuperAdmin()) return;
+      if (editingGuardId === guardId) cancelEditGuard();
+      guardsList = guardsList.filter(x => x.id !== guardId);
       saveState([KEYS.guards]);
       renderGuardsAdmin();
-      showToast('حساب نگهبان حذف شد.', 'info');
+      showToast('نگهبان حذف شد.', 'info');
     }
 
-    function renderAdminGuardLeaves() {
-      const box = document.getElementById('admin-guard-leaves-list');
-      if (!box) return;
-
-      if (guardLeavesList.length === 0) {
-        box.innerHTML = '<div class="text-slate-500">درخواست مرخصی ثبت‌شده‌ای وجود ندارد.</div>';
-        return;
+    function populateShiftBlockSelect() {
+      const sel = document.getElementById('shift-block-select');
+      if (!sel) return;
+      if (isSuperAdmin()) {
+        sel.disabled = false;
+        sel.innerHTML = SHIFT_ZONES.map(z => `<option value="${z}">${z}</option>`).join('');
+      } else {
+        sel.disabled = true;
+        sel.innerHTML = `<option value="${currentSession.block}">${currentSession.block}</option>`;
       }
-
-      const isComplex = currentSession?.role === 'complex_admin';
-      const currentBlock = currentSession?.role === 'block_admin' ? currentSession.block : null;
-
-      box.innerHTML = guardLeavesList.map(lv => {
-        const votes = lv.blockVotes || {};
-        const agreeCount = BLOCKS.filter(b => votes[b] === 'agree').length;
-        const disagreeCount = BLOCKS.filter(b => votes[b] === 'disagree').length;
-        const majorityBlocksText = agreeCount > disagreeCount
-          ? `بیشترین تیک موافقت (${agreeCount} از ${BLOCKS.length} بلوک — موافقت بلوک‌ها)`
-          : disagreeCount > agreeCount
-          ? `کمترین تیک موافقت / بیشتر مخالفت (${agreeCount} موافق، ${disagreeCount} مخالف)`
-          : `برابر (${agreeCount} موافق، ${disagreeCount} مخالف)`;
-
-        const hoursTxt = lv.leaveType === 'daily' ? 'تمام شیفت (مرخصی روزانه)' : `ساعت‌ها: ${(lv.hours || []).join('، ')}`;
-        const finalBadge = lv.finalStatus === 'approved'
-          ? '<span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">✅ تایید نهایی مدیریت</span>'
-          : lv.finalStatus === 'rejected'
-          ? '<span class="px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">❌ رد شده</span>'
-          : '<span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">⏳ در انتظار تایید نهایی مدیریت</span>';
-
-        const blockVoteControls = currentBlock
-          ? `<div class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5">
-               <span class="text-[11px] text-cyan-300 font-bold">رای ${currentBlock}:</span>
-               <label class="flex items-center gap-1 cursor-pointer text-emerald-300 font-bold">
-                 <input type="checkbox" ${votes[currentBlock] === 'agree' ? 'checked' : ''} onchange="setBlockLeaveVote('${lv.id}', '${currentBlock}', 'agree', this.checked)" class="w-4 h-4 rounded accent-emerald-500">
-                 <span>✓ موافق</span>
-               </label>
-               <label class="flex items-center gap-1 cursor-pointer text-rose-300 font-bold">
-                 <input type="checkbox" ${votes[currentBlock] === 'disagree' ? 'checked' : ''} onchange="setBlockLeaveVote('${lv.id}', '${currentBlock}', 'disagree', this.checked)" class="w-4 h-4 rounded accent-rose-500">
-                 <span>✕ مخالف</span>
-               </label>
-             </div>`
-          : '';
-
-        const complexControls = isComplex
-          ? `<div class="flex items-center gap-2">
-               <button onclick="setGuardLeaveFinalStatus('${lv.id}', 'approved')" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black">تایید نهایی مدیریت</button>
-               <button onclick="setGuardLeaveFinalStatus('${lv.id}', 'rejected')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold">رد درخواست</button>
-             </div>`
-          : '';
-
-        return `
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <strong class="text-white text-sm">${escapeHtmlText(lv.guardName)}</strong>
-                <span class="text-cyan-300 mr-2">${lv.leaveType === 'daily' ? 'مرخصی روزانه' : 'مرخصی ساعتی'} • ${getShiftTitle(lv.shift)}</span>
-              </div>
-              ${finalBadge}
-            </div>
-            <div class="text-[11px] text-slate-300">تاریخ: <span class="font-mono text-amber-300">${escapeHtmlText(lv.date)}</span> • ${escapeHtmlText(hoursTxt)}</div>
-            <div class="text-[11px] text-slate-200">دلیل مرخصی: <strong>${escapeHtmlText(lv.reason)}</strong></div>
-            <div class="text-[11px] text-cyan-300 font-bold">وضعیت رای بلوک‌ها: ${majorityBlocksText}</div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
-              ${blockVoteControls}
-              ${complexControls}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function setBlockLeaveVote(leaveId, blockName, choice, checked) {
-      const lv = guardLeavesList.find(x => x.id === leaveId);
-      if (!lv) return;
-      if (!lv.blockVotes) lv.blockVotes = {};
-      lv.blockVotes[blockName] = checked ? choice : null;
-      saveState([KEYS.guardLeaves]);
-      renderAdminGuardLeaves();
-      showToast(`رای ${blockName} برای درخواست مرخصی ذخیره شد.`, 'success');
-    }
-
-    function setGuardLeaveFinalStatus(leaveId, status) {
-      const lv = guardLeavesList.find(x => x.id === leaveId);
-      if (!lv) return;
-      lv.finalStatus = status;
-      saveState([KEYS.guardLeaves]);
-      renderAdminGuardLeaves();
-      showToast(status === 'approved' ? 'مرخصی نگهبان تایید نهایی شد و ساعت‌های مرخصی از نوبت حذف گردید.' : 'درخواست مرخصی رد شد.', status === 'approved' ? 'success' : 'info');
     }
 
     function renderAdminPatrolAndViolations() {
-      const zoneSel = document.getElementById('shift-block-select');
-      if (zoneSel) {
-        const prevVal = zoneSel.value;
-        if (currentSession?.role === 'block_admin') {
-          zoneSel.innerHTML = `<option value="${currentSession.block}">${currentSession.block}</option>`;
-          zoneSel.value = currentSession.block;
-          zoneSel.disabled = true;
-        } else {
-          zoneSel.disabled = false;
-          zoneSel.innerHTML = SHIFT_ZONES.map(z => `<option value="${z}">${z}</option>`).join('');
-          zoneSel.value = SHIFT_ZONES.includes(prevVal) ? prevVal : 'همه محدوده‌ها';
-        }
-      }
-
-      const selectedZone = currentSession?.role === 'block_admin' ? currentSession.block : (zoneSel ? zoneSel.value : 'همه محدوده‌ها');
-      const filterByZone = (item) => {
-        if (!selectedZone || selectedZone === 'همه محدوده‌ها') return true;
-        return !item.zone || item.zone === 'همه محدوده‌ها' || item.zone === selectedZone;
-      };
+      const selectedZone = document.getElementById('shift-block-select')?.value || (isSuperAdmin() ? 'همه محدوده‌ها' : currentSession.block);
+      const filterByZone = (itemBlock) => !selectedZone || selectedZone === 'همه محدوده‌ها' || itemBlock === selectedZone;
 
       const attBox = document.getElementById('admin-attendance-logs');
-      const filteredAtt = attendanceLogs.filter(filterByZone);
+      const filteredAtt = attendanceLogs.filter(a => filterByZone(a.zone || 'همه محدوده‌ها'));
       attBox.innerHTML = filteredAtt.length === 0
-        ? '<div class="text-slate-500">سابقه‌ای ثبت نشده است.</div>'
-        : filteredAtt.map(a => `
-            <div class="rounded-lg bg-slate-950 border ${a.isMissedShiftStart || !a.onTimeFirstHour ? 'border-rose-500/40' : 'border-slate-800'} px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <strong class="text-white">${escapeHtmlText(a.guardName)}</strong> • <span class="text-cyan-300">${getShiftTitle(a.shift)}</span> • <span class="font-mono">${escapeHtmlText(a.date)} ${escapeHtmlText(a.time)}</span>
-                ${a.delayReason ? `<span class="text-rose-300 font-bold mr-2">(${escapeHtmlText(a.delayReason)})</span>` : ''}
+        ? '<div class="text-slate-500">ثبت حضور و غیابی برای این محدوده وجود ندارد.</div>'
+        : filteredAtt.map(a => {
+            if (a.isMissedShiftStart) {
+              return `
+                <div class="rounded-lg bg-rose-950/35 border border-rose-500/40 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                  <span><strong>${escapeHtmlText(a.guardName)}</strong> • ${getShiftTitle(a.shift)} • <span class="text-rose-300 font-black">⚠️ تاخیر / عدم اسکن شروع شیفت</span> (${escapeHtmlText(a.delayReason || '')})</span>
+                  <span class="font-mono text-slate-400">${escapeHtmlText(a.date)} ${escapeHtmlText(a.time)}</span>
+                </div>
+              `;
+            }
+            return `
+              <div class="rounded-lg bg-slate-950 border border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                <span><strong>${escapeHtmlText(a.guardName)}</strong> • ${getShiftTitle(a.shift)} • ${a.onTimeFirstHour ? '<span class="text-emerald-400 font-bold">✓ سر ساعت شروع شیفت</span>' : `<span class="text-amber-300 font-bold">⚠️ ${escapeHtmlText(a.delayReason || 'خارج از بازه ساعت اول')}</span>`}</span>
+                <span class="font-mono text-slate-400">${escapeHtmlText(a.date)} ${escapeHtmlText(a.time)}</span>
               </div>
-              <span class="${a.isMissedShiftStart || !a.onTimeFirstHour ? 'text-rose-400' : 'text-emerald-400'} font-bold">
-                ${a.isMissedShiftStart ? '❌ عدم اسکن شروع شیفت' : (a.onTimeFirstHour ? '✓ سر وقت' : '⚠️ تاخیر شروع شیفت')}
-              </span>
-            </div>
-          `).join('');
+            `;
+          }).join('');
 
       const patBox = document.getElementById('admin-patrol-logs');
-      const filteredPat = patrolLogs.filter(filterByZone);
+      const filteredPat = patrolLogs.filter(p => filterByZone(p.block || 'همه محدوده‌ها'));
       patBox.innerHTML = filteredPat.length === 0
-        ? '<div class="text-slate-500">سابقه‌ای ثبت نشده است.</div>'
-        : filteredPat.map(p => `
-            <div class="rounded-lg bg-slate-950 border ${p.flagged || p.delayed ? 'border-rose-500/40' : 'border-slate-800'} px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <strong class="text-white">${escapeHtmlText(p.guardName)}</strong> • <span class="text-amber-300">${escapeHtmlText(p.stationName)}</span> <span class="text-[11px] text-cyan-300">(${escapeHtmlText(p.zone || '')})</span> • نوبت <span class="font-mono text-cyan-300">${escapeHtmlText(p.slotLabel || '')}</span> • <span class="font-mono">${escapeHtmlText(p.date)} ${escapeHtmlText(p.time)}</span>
-                ${p.reason ? `<div class="text-rose-300 font-bold text-[11px] mt-0.5">${escapeHtmlText(p.reason)}</div>` : ''}
+        ? '<div class="text-slate-500">ثبت گشتی برای این محدوده وجود ندارد.</div>'
+        : filteredPat.map(p => {
+            let statusHtml = '<span class="text-emerald-400 font-bold">✓ به‌موقع</span>';
+            if (p.flagged) {
+              statusHtml = `<span class="text-rose-400 font-black">⚠️ مغایرت (${escapeHtmlText(p.flagReason || 'اسکن سریع')})</span>`;
+            } else if (p.delayed) {
+              statusHtml = `<span class="text-amber-300 font-bold">⚠️ تاخیر (${p.delayMinutes} دقیقه)</span>`;
+            }
+            return `
+              <div class="rounded-lg bg-slate-950 border ${p.flagged ? 'border-rose-500/40' : 'border-slate-800'} px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                <span><strong>${escapeHtmlText(p.guardName)}</strong> • ایستگاه <strong>${escapeHtmlText(p.stationName)}</strong> (${escapeHtmlText(p.block || '')}) • نوبت <span class="font-mono text-cyan-300">${escapeHtmlText(p.slotLabel || '')}</span> • ${statusHtml}</span>
+                <span class="font-mono text-slate-400">${escapeHtmlText(p.date)} ${escapeHtmlText(p.time)}</span>
               </div>
-              <span class="${p.flagged || p.delayed ? 'text-rose-400' : 'text-emerald-400'} font-bold">
-                ${p.flagged ? '⚠️ مغایرت اسکن' : (p.delayed ? '⚠️ با تاخیر' : '✓ در موعد')}
-              </span>
-            </div>
-          `).join('');
+            `;
+          }).join('');
 
       const vioBox = document.getElementById('admin-violations-list');
-      const canIssueWarning = currentSession?.role === 'complex_admin';
-      vioBox.innerHTML = violationsList.length === 0
-        ? '<div class="text-slate-500">گزارش تخلف پارکینگی ثبت نشده است.</div>'
-        : violationsList.map(v => `
-            <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div class="font-bold text-white">${escapeHtmlText(v.description)}</div>
-                <div class="text-[11px] text-slate-400">نگهبان: ${escapeHtmlText(v.guardName)} • <span class="font-mono">${escapeHtmlText(v.date)} ${escapeHtmlText(v.time)}</span></div>
+      const filteredVio = violationsList.filter(v => filterByZone(v.block || 'همه محدوده‌ها'));
+      vioBox.innerHTML = filteredVio.length === 0
+        ? '<div class="text-slate-500">تخلف پارکینگی برای این محدوده ثبت نشده است.</div>'
+        : filteredVio.map(v => `
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div><strong>${escapeHtmlText(v.description)}</strong> <span class="text-[11px] text-slate-400">(ثبت‌شده توسط ${escapeHtmlText(v.guardName)} • ${escapeHtmlText(v.date)} ${escapeHtmlText(v.time)})</span></div>
+                <div>${v.warningIssued ? '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">⚠️ هشدار صادر شد</span>' : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">در انتظار نظر هیئت مدیره</span>'}</div>
               </div>
-              ${v.warningIssued
-                ? '<span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold">هشدار صادر شد</span>'
-                : (canIssueWarning
-                    ? `<button onclick="issueViolationWarning('${v.id}')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black">صدور هشدار</button>`
-                    : '<span class="text-[11px] text-amber-300/80">در انتظار بررسی مدیریت مجتمع</span>')}
+              ${isSuperAdmin() ? `
+                <div class="flex items-center gap-2">
+                  <button onclick="issueViolationWarning('${v.id}')" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-[11px]">صدور هشدار</button>
+                  <button onclick="deleteViolation('${v.id}')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-rose-300 font-bold text-[11px]">حذف گزارش</button>
+                </div>
+              ` : ''}
             </div>
           `).join('');
     }
 
-    function issueViolationWarning(id) {
-      if (currentSession?.role !== 'complex_admin') return;
-      const v = violationsList.find(x => x.id === id);
+    function issueViolationWarning(vioId) {
+      if (!isSuperAdmin()) return;
+      const v = violationsList.find(x => x.id === vioId);
       if (!v) return;
       v.warningIssued = true;
+      v.boardDecision = 'warned';
       saveState([KEYS.violations]);
       renderAdminPatrolAndViolations();
-      showToast('هشدار تخلف پارکینگ ثبت و صادر شد.', 'success');
+      showToast('هشدار تخلف پارکینگ صادر و ثبت شد.', 'success');
     }
 
-    function getScopedResidents() {
-      const base = residentsVehicles.filter(r => r.deleted !== true);
-      if (currentSession?.role === 'block_admin') {
-        return base.filter(r => r.block === currentSession.block);
+    function deleteViolation(vioId) {
+      if (!isSuperAdmin()) return;
+      violationsList = violationsList.filter(x => x.id !== vioId);
+      saveState([KEYS.violations]);
+      renderAdminPatrolAndViolations();
+      showToast('گزارش حذف شد.', 'info');
+    }
+
+    function switchResidentSubTab(subTab) {
+      selectedResidentSubTab = subTab;
+      const btnVeh = document.getElementById('rsub-vehicle-reg');
+      const btnBlk = document.getElementById('rsub-blocks');
+      const panVeh = document.getElementById('rpanel-vehicle-reg');
+      const panBlk = document.getElementById('rpanel-blocks');
+
+      if (btnVeh) {
+        btnVeh.className = `flex-1 min-w-[120px] py-2 px-3 rounded-xl text-xs ${subTab === 'vehicle-reg' ? 'font-black bg-cyan-500 text-slate-950' : 'font-bold bg-slate-900 text-slate-300 hover:bg-slate-800'}`;
       }
-      return base;
+      if (btnBlk) {
+        btnBlk.className = `flex-1 min-w-[120px] py-2 px-3 rounded-xl text-xs ${subTab === 'blocks' ? 'font-black bg-cyan-500 text-slate-950' : 'font-bold bg-slate-900 text-slate-300 hover:bg-slate-800'}`;
+      }
+
+      if (panVeh) panVeh.classList.toggle('hidden', subTab !== 'vehicle-reg');
+      if (panBlk) panBlk.classList.toggle('hidden', subTab !== 'blocks');
+
+      closeResidentReasonModal();
+      closeBlockResidentEdit();
+
+      if (subTab === 'blocks') renderBlocksResidentsManagement();
+      else renderAdminResidents();
+      refreshIconsSafely();
     }
 
-    function renderAdminResidents() {
-      const listEl = document.getElementById('admin-residents-list');
-      if (!listEl) return;
+    function canManageResidentRecord(rec) {
+      if (!rec || rec.deleted === true || !currentSession) return false;
+      if (currentSession.role === 'complex_admin') return true;
+      if (currentSession.role === 'block_admin') return rec.block === currentSession.block;
+      return false;
+    }
 
-      const scoped = getScopedResidents();
-      if (scoped.length === 0) {
-        listEl.innerHTML = '<div class="text-xs text-slate-500">درخواستی ثبت نشده است.</div>';
+    function getCurrentAdminActorLabel() {
+      if (currentSession?.role === 'complex_admin') return 'مدیریت مجتمع';
+      if (currentSession?.role === 'block_admin') return `${currentSession.name} (مدیر ${currentSession.block})`;
+      return 'مدیریت';
+    }
+
+    function openResidentReasonModal(actionType, residentId) {
+      const rec = residentsVehicles.find(x => x.id === residentId && x.deleted !== true);
+      if (!rec || !canManageResidentRecord(rec)) {
+        showToast('شما مجوز انجام این اقدام روی این واحد را ندارید.', 'error');
         return;
       }
 
-      listEl.innerHTML = scoped.map(r => {
-        const isNoCar = Boolean(r.hasNoCar);
-        const occTxt = r.occupancyType === 'tenant' ? formatLandlordSummary(r) : 'مالک';
-        const cars = getUnitCars(r);
+      pendingReasonAction = { actionType, residentId };
+      const box = document.getElementById('resident-reason-modal-box');
+      const titleEl = document.getElementById('resident-reason-title');
+      const subEl = document.getElementById('resident-reason-subtitle');
+      const inp = document.getElementById('resident-action-reason-input');
+      const confirmBtn = document.getElementById('resident-reason-confirm-btn');
 
-        const stBadge = r.active === false
-          ? '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">غیرفعال</span>'
-          : isNoCar
-          ? (r.approved
-              ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">واحد بدون خودرو (تایید شده)</span>'
-              : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">واحد بدون خودرو (در انتظار تایید)</span>')
-          : cars.some(c => c.status === 'approved')
-          ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">تایید شده (QR فعال)</span>'
-          : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">در انتظار تایید</span>';
-
-        return `
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-2.5 text-xs">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <strong class="text-white">${escapeHtmlText(formatResidentWithGender(r))}</strong> • <span class="text-amber-300 font-bold">${escapeHtmlText(r.block)} واحد ${escapeHtmlText(r.unit)}</span>
-                <span class="text-slate-400">• ${occTxt} • تماس: ${formatPhoneLink(r.phone)}</span>
-              </div>
-              ${stBadge}
-            </div>
-
-            ${!isNoCar ? `
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <label class="flex items-center gap-2 text-xs font-bold text-cyan-300 cursor-pointer select-none">
-                  <input type="checkbox" ${r.secondCarAllowed ? 'checked' : ''} onchange="toggleSecondCarPermission('${r.id}', this.checked)" class="w-4 h-4 rounded accent-cyan-500">
-                  <span>اجازه ثبت خودروی دوم برای این واحد</span>
-                </label>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                ${cars.map((car, idx) => `
-                  <div class="rounded-lg bg-slate-900 border border-slate-800 p-2.5 flex items-center justify-between gap-2">
-                    <div>
-                      <div class="font-bold text-white">خودرو ${idx === 0 ? 'اول' : 'دوم'}: ${escapeHtmlText(car.carModel)}</div>
-                      <div class="font-mono text-[11px] text-cyan-300">${escapeHtmlText(car.plate)}</div>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                      ${car.status !== 'approved'
-                        ? `<button onclick="setCarApproval('${r.id}', ${car.carIndex}, 'approved')" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black">تایید و صدور QR</button>`
-                        : '<span class="text-[11px] text-emerald-400 font-bold">✓ تایید شده</span>'}
-                      ${car.status !== 'rejected'
-                        ? `<button onclick="setCarApproval('${r.id}', ${car.carIndex}, 'rejected')" class="px-2 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white font-bold">رد</button>`
-                        : ''}
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : `
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <span class="text-amber-200 text-[11px]">واحد بدون خودرو</span>
-                ${!r.approved
-                  ? `<button onclick="approveNoCarUnit('${r.id}')" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black">تایید واحد بدون خودرو</button>`
-                  : '<span class="text-[11px] text-emerald-400 font-bold">✓ تایید شده</span>'}
-              </div>
-            `}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderBlocksResidentsManagement() {
-      const container = document.getElementById('resident-blocks-management-container');
-      if (!container) return;
-
-      const blocksToShow = currentSession?.role === 'block_admin' ? [currentSession.block] : BLOCKS;
-      const allActiveUnits = residentsVehicles.filter(r => r.deleted !== true);
-
-      container.innerHTML = blocksToShow.map(blk => {
-        const unitItems = allActiveUnits.filter(r => r.block === blk);
-        const bm = blockManagers.find(m => m.block === blk);
-
-        const cardsHtml = unitItems.length === 0
-          ? `<div class="text-xs text-slate-500 bg-slate-900/60 border border-slate-800/80 rounded-xl p-3">واحدی در ${blk} ثبت نشده است.</div>`
-          : unitItems.map(r => {
-              const isNoCar = Boolean(r.hasNoCar);
-              const isApproved = isUnitApprovedOrConfirmed(r);
-              const isActive = r.active !== false;
-              const occTxt = r.occupancyType === 'tenant' ? formatLandlordSummary(r) : 'مالک';
-              const carsSummary = isNoCar
-                ? 'واحد بدون خودرو'
-                : getUnitCars(r).map((c, idx) => `خودرو ${idx === 0 ? 'اول' : 'دوم'}: ${c.carModel} (${c.plate})`).join(' | ');
-
-              return `
-                <div class="rounded-xl bg-slate-900 border ${isActive ? 'border-slate-800' : 'border-rose-500/40'} p-3.5 space-y-2.5 text-xs">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-black ml-1">واحد ${escapeHtmlText(r.unit)}</span>
-                      <strong class="text-white">${escapeHtmlText(formatResidentWithGender(r))}</strong>
-                      <span class="text-slate-400 mr-1">• ${occTxt} • تماس: ${formatPhoneLink(r.phone)}</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                      ${isApproved
-                        ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">تایید شده</span>'
-                        : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">در انتظار تایید</span>'}
-                      <span class="px-2 py-0.5 rounded ${isActive ? 'bg-cyan-500/20 text-cyan-300' : 'bg-rose-500/20 text-rose-300'} font-bold">
-                        ${isActive ? 'فعال' : 'غیرفعال'}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div class="text-[11px] text-slate-300">${escapeHtmlText(carsSummary)}</div>
-
-                  <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-800">
-                    <button onclick="openBlockResidentEdit('${r.id}')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black">
-                      ویرایش مشخصات واحد
-                    </button>
-                    <button onclick="requestToggleResidentActiveWithReason('${r.id}')" class="px-3 py-1.5 rounded-xl ${isActive ? 'bg-slate-800 hover:bg-slate-700 text-rose-300 border border-rose-500/40' : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40'} font-bold">
-                      ${isActive ? 'غیرفعال کردن' : 'فعال کردن'}
-                    </button>
-                    <button onclick="requestDeleteResidentWithReason('${r.id}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold">
-                      حذف واحد
-                    </button>
-                  </div>
-                </div>
-              `;
-            }).join('');
-
-        return `
-          <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 font-black text-xs">${blk}</span>
-                <span class="text-xs text-slate-300 font-bold">مدیر بلوک: <strong class="text-cyan-300">${escapeHtmlText(bm ? bm.name : 'تعیین نشده')}</strong></span>
-              </div>
-              <span class="text-[11px] font-mono text-slate-400">${unitItems.length} واحد ثبت‌شده</span>
-            </div>
-            <div class="space-y-2.5">
-              ${cardsHtml}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openBlockResidentEdit(residentId) {
-      const r = residentsVehicles.find(x => x.id === residentId && x.deleted !== true);
-      if (!r) return;
-      editingBlockResidentId = r.id;
-
-      const isNoCar = Boolean(r.hasNoCar);
-      const cars = getUnitCars(r);
-      const c1 = cars[0] || {};
-      const c2 = cars[1] || null;
-
-      document.getElementById('block-resident-edit-title').textContent = `ویرایش فرم مشخصات ${r.block} - واحد ${r.unit}`;
-      document.getElementById('b-edit-occupancy').value = r.occupancyType || 'tenant';
-      document.getElementById('b-edit-owner-name').value = r.ownerName || '';
-      document.getElementById('b-edit-phone').value = r.phone || '';
-      applyGenderToCheckboxes(r.residentGender || '', 'b-edit-resident-gender-male', 'b-edit-resident-gender-female');
-      document.getElementById('b-edit-landlord-name').value = r.landlordName || '';
-      document.getElementById('b-edit-landlord-phone').value = r.landlordPhone || '';
-      document.getElementById('b-edit-no-car').checked = isNoCar;
-      document.getElementById('b-edit-car1-model').value = c1.carModel || '';
-      document.getElementById('b-edit-car1-plate').value = c1.plate || '';
-
-      const car2Box = document.getElementById('b-edit-car2-box');
-      if (car2Box) {
-        car2Box.classList.toggle('hidden', isNoCar || !c2);
-        document.getElementById('b-edit-car2-model').value = c2 ? (c2.carModel || '') : '';
-        document.getElementById('b-edit-car2-plate').value = c2 ? (c2.plate || '') : '';
+      if (actionType === 'deactivate') {
+        titleEl.textContent = 'غیرفعال کردن حساب و QR خودروی واحد (ثبت دلیل الزامی)';
+        subEl.textContent = `واحد: ${rec.block} - واحد ${rec.unit} | ساکن: ${formatResidentWithGender(rec)} (حساب کاربری و برچسب QR خودرو غیرفعال می‌شوند)`;
+        confirmBtn.textContent = 'ثبت دلیل و غیرفعال کردن واحد';
+      } else {
+        titleEl.textContent = currentSession.role === 'block_admin'
+          ? 'درخواست حذف واحد توسط مدیر بلوک (غیرفعال‌سازی فوری و ارسال به مدیریت مجتمع)'
+          : 'حذف واحد و ارسال گزارش به بخش گزارش مدیران';
+        subEl.textContent = `واحد: ${rec.block} - واحد ${rec.unit} | ساکن: ${formatResidentWithGender(rec)}`;
+        confirmBtn.textContent = currentSession.role === 'block_admin'
+          ? 'ثبت دلیل، غیرفعال‌سازی و ارسال به مدیریت'
+          : 'ثبت دلیل و حذف واحد';
       }
 
-      document.getElementById('b-edit-username').value = r.username || '';
-      document.getElementById('b-edit-password').value = r.password || '';
-
-      toggleBlockEditLandlord();
-      toggleBlockEditNoCarMode();
-
-      const box = document.getElementById('block-resident-inline-edit-box');
+      if (inp) inp.value = '';
       box.classList.remove('hidden');
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeResidentReasonModal() {
+      pendingReasonAction = null;
+      const box = document.getElementById('resident-reason-modal-box');
+      if (box) box.classList.add('hidden');
+      const inp = document.getElementById('resident-action-reason-input');
+      if (inp) inp.value = '';
+    }
+
+    function confirmResidentReasonAction() {
+      if (!pendingReasonAction) return;
+      const { actionType, residentId } = pendingReasonAction;
+      const rec = residentsVehicles.find(x => x.id === residentId && x.deleted !== true);
+      if (!rec || !canManageResidentRecord(rec)) {
+        closeResidentReasonModal();
+        return;
+      }
+
+      const reason = (document.getElementById('resident-action-reason-input')?.value || '').trim();
+      if (!reason) {
+        showToast('نوشتن دلیل غیرفعال کردن یا حذف واحد الزامی است.', 'warning');
+        return;
+      }
+
+      const actorLabel = getCurrentAdminActorLabel();
+      const roleShort = currentSession.role === 'block_admin' ? `مدیر ${currentSession.block}` : 'مدیریت مجتمع';
+
+      if (actionType === 'deactivate') {
+        rec.active = false;
+        recordManagerActivity(
+          'resident_change',
+          currentSession.name,
+          roleShort,
+          `غیرفعال کردن حساب و QR واحد ${rec.block} - واحد ${rec.unit} (${formatResidentWithGender(rec)}) با دلیل: «${reason}»`
+        );
+        saveState([KEYS.residents, KEYS.managerLogs]);
+        showToast('حساب کاربری و QR خودروی واحد غیرفعال شد و دلیل در گزارش ثبت گردید.', 'warning');
+      } else if (actionType === 'delete') {
+        if (currentSession.role === 'block_admin') {
+          rec.active = false;
+          const existingReq = pendingDeleteRequests.find(r => r.residentId === rec.id && r.status === 'pending');
+          if (!existingReq) {
+            pendingDeleteRequests.unshift({
+              id: `DEL_REQ_${Date.now()}`,
+              residentId: rec.id,
+              block: rec.block,
+              unit: rec.unit,
+              residentName: formatResidentWithGender(rec),
+              requestedBy: actorLabel,
+              reason,
+              status: 'pending',
+              createdAt: `${getFaDate()} ${getTimeHM()}`
+            });
+          } else {
+            existingReq.reason = reason;
+            existingReq.createdAt = `${getFaDate()} ${getTimeHM()}`;
+          }
+          recordManagerActivity(
+            'resident_change',
+            currentSession.name,
+            roleShort,
+            `درخواست حذف و غیرفعال‌سازی واحد ${rec.block} - واحد ${rec.unit} (${formatResidentWithGender(rec)}) با دلیل: «${reason}» (در انتظار تایید مدیریت مجتمع)`
+          );
+          saveState([KEYS.residents, KEYS.deleteRequests, KEYS.managerLogs]);
+          showToast('حساب و QR غیرفعال شد و درخواست حذف همراه با دلیل برای مدیریت مجتمع ارسال گردید.', 'warning');
+        } else {
+          rec.deleted = true;
+          rec.active = false;
+          recordManagerActivity(
+            'resident_change',
+            currentSession.name,
+            roleShort,
+            `حذف واحد ${rec.block} - واحد ${rec.unit} (${formatResidentWithGender(rec)}) با دلیل: «${reason}»`
+          );
+          saveState([KEYS.residents, KEYS.managerLogs]);
+          showToast('واحد حذف شد و دلیل در گزارش مدیران ثبت گردید.', 'info');
+        }
+      }
+
+      closeResidentReasonModal();
+      updateAdminBadges();
+      if (selectedResidentSubTab === 'blocks') renderBlocksResidentsManagement();
+      else renderAdminResidents();
+    }
+
+    function activateResidentUnitDirectly(residentId) {
+      const rec = residentsVehicles.find(x => x.id === residentId && x.deleted !== true);
+      if (!rec || !canManageResidentRecord(rec)) return;
+      rec.active = true;
+      const roleShort = currentSession.role === 'block_admin' ? `مدیر ${currentSession.block}` : 'مدیریت مجتمع';
+      recordManagerActivity(
+        'resident_change',
+        currentSession.name,
+        roleShort,
+        `فعال‌سازی مجدد حساب و QR واحد ${rec.block} - واحد ${rec.unit} (${formatResidentWithGender(rec)})`
+      );
+      saveState([KEYS.residents, KEYS.managerLogs]);
+      if (selectedResidentSubTab === 'blocks') renderBlocksResidentsManagement();
+      else renderAdminResidents();
+      showToast('حساب کاربری و QR خودروی واحد فعال شد.', 'success');
+    }
+
+    function approveResidentDeleteRequest(reqId) {
+      if (!isSuperAdmin()) return;
+      const req = pendingDeleteRequests.find(r => r.id === reqId);
+      if (!req) return;
+      const rec = residentsVehicles.find(x => x.id === req.residentId);
+      if (rec) {
+        rec.deleted = true;
+        rec.active = false;
+      }
+      req.status = 'approved';
+      recordManagerActivity(
+        'resident_change',
+        currentSession.name,
+        'مدیریت مجتمع',
+        `تایید نهایی و حذف کامل واحد ${req.block} - واحد ${req.unit} (${req.residentName}) • دلیل اولیه (${req.requestedBy}): «${req.reason}»`
+      );
+      saveState([KEYS.residents, KEYS.deleteRequests, KEYS.managerLogs]);
+      renderManagerReportsSubTab();
+      updateAdminBadges();
+      if (selectedResidentSubTab === 'blocks') renderBlocksResidentsManagement();
+      else renderAdminResidents();
+      showToast('حذف واحد تایید نهایی شد.', 'success');
+    }
+
+    function cancelResidentDeleteRequest(reqId) {
+      if (!isSuperAdmin()) return;
+      const req = pendingDeleteRequests.find(r => r.id === reqId);
+      if (!req) return;
+      const rec = residentsVehicles.find(x => x.id === req.residentId);
+      if (rec && rec.deleted !== true) {
+        rec.active = true;
+      }
+      req.status = 'cancelled';
+      recordManagerActivity(
+        'resident_change',
+        currentSession.name,
+        'مدیریت مجتمع',
+        `لغو درخواست حذف و فعال‌سازی مجدد واحد ${req.block} - واحد ${req.unit} (${req.residentName})`
+      );
+      saveState([KEYS.residents, KEYS.deleteRequests, KEYS.managerLogs]);
+      renderManagerReportsSubTab();
+      updateAdminBadges();
+      if (selectedResidentSubTab === 'blocks') renderBlocksResidentsManagement();
+      else renderAdminResidents();
+      showToast('درخواست حذف لغو و واحد مجدداً فعال شد.', 'info');
     }
 
     function toggleBlockEditLandlord() {
@@ -5675,15 +5564,61 @@
       if (row) row.classList.toggle('hidden', occ !== 'tenant');
     }
 
+    function openBlockResidentEdit(residentId) {
+      const rec = residentsVehicles.find(x => x.id === residentId && x.deleted !== true);
+      if (!rec || !canManageResidentRecord(rec)) {
+        showToast('شما مجوز ویرایش این واحد را ندارید.', 'error');
+        return;
+      }
+
+      editingBlockResidentId = residentId;
+      const box = document.getElementById('block-resident-inline-edit-box');
+      const titleEl = document.getElementById('block-resident-edit-title');
+      const isNoCar = Boolean(rec.hasNoCar);
+      const cars = getUnitCars(rec);
+      const c1 = cars[0] || {};
+      const c2 = cars[1] || null;
+
+      titleEl.textContent = `ویرایش فرم مشخصات ${rec.block} - واحد ${rec.unit}`;
+      document.getElementById('b-edit-occupancy').value = rec.occupancyType || 'tenant';
+      document.getElementById('b-edit-owner-name').value = rec.ownerName || '';
+      document.getElementById('b-edit-phone').value = rec.phone || '';
+      applyGenderToCheckboxes(rec.residentGender || '', 'b-edit-resident-gender-male', 'b-edit-resident-gender-female');
+      document.getElementById('b-edit-landlord-name').value = rec.landlordName || '';
+      document.getElementById('b-edit-landlord-phone').value = rec.landlordPhone || '';
+      document.getElementById('b-edit-no-car').checked = isNoCar;
+      document.getElementById('b-edit-car1-model').value = c1.carModel || '';
+      document.getElementById('b-edit-car1-plate').value = c1.plate || '';
+
+      const c2Box = document.getElementById('b-edit-car2-box');
+      if (c2Box) {
+        c2Box.classList.toggle('hidden', isNoCar || !c2);
+        document.getElementById('b-edit-car2-model').value = c2 ? (c2.carModel || '') : '';
+        document.getElementById('b-edit-car2-plate').value = c2 ? (c2.plate || '') : '';
+      }
+
+      document.getElementById('b-edit-username').value = rec.username || '';
+      document.getElementById('b-edit-password').value = rec.password || '';
+
+      toggleBlockEditLandlord();
+      toggleBlockEditNoCarMode();
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
     function closeBlockResidentEdit() {
       editingBlockResidentId = null;
-      document.getElementById('block-resident-inline-edit-box')?.classList.add('hidden');
+      const box = document.getElementById('block-resident-inline-edit-box');
+      if (box) box.classList.add('hidden');
     }
 
     function saveBlockResidentEdit() {
       if (!editingBlockResidentId) return;
-      const r = residentsVehicles.find(x => x.id === editingBlockResidentId && x.deleted !== true);
-      if (!r) return;
+      const rec = residentsVehicles.find(x => x.id === editingBlockResidentId && x.deleted !== true);
+      if (!rec || !canManageResidentRecord(rec)) {
+        closeBlockResidentEdit();
+        return;
+      }
 
       const occupancyType = document.getElementById('b-edit-occupancy').value;
       const ownerName = document.getElementById('b-edit-owner-name').value.trim();
@@ -5691,7 +5626,7 @@
       const residentGender = readGenderFromCheckboxes('b-edit-resident-gender-male', 'b-edit-resident-gender-female');
       const landlordName = document.getElementById('b-edit-landlord-name').value.trim();
       const landlordPhone = normalizeDigits(document.getElementById('b-edit-landlord-phone').value);
-      const hasNoCar = Boolean(document.getElementById('b-edit-no-car')?.checked);
+      const hasNoCar = Boolean(document.getElementById('b-edit-no-car').checked);
       const car1Model = document.getElementById('b-edit-car1-model').value.trim();
       const car1Plate = document.getElementById('b-edit-car1-plate').value.trim();
       const car2Model = document.getElementById('b-edit-car2-model')?.value.trim() || '';
@@ -5704,334 +5639,336 @@
         return;
       }
       if (!hasNoCar && (!car1Model || !car1Plate)) {
-        showToast('مدل و پلاک خودروی اول را وارد کنید یا گزینه «واحد بدون خودرو» را بزنید.', 'warning');
+        showToast('مدل و شماره پلاک خودروی اول را وارد کنید یا گزینه «واحد بدون خودرو» را بزنید.', 'warning');
         return;
       }
-      if (occupancyType === 'tenant' && (!landlordName || !landlordPhone)) {
-        showToast('برای مستجر، نام و تلفن مالک الزامی است.', 'warning');
+      const pwErr = validatePasswordStrength(password);
+      if (pwErr) {
+        showToast(pwErr, 'warning');
         return;
       }
-      if (residentsVehicles.some(x => x.id !== r.id && x.deleted !== true && x.username === username)) {
+      if (residentsVehicles.some(x => x.id !== rec.id && x.deleted !== true && x.username === username)) {
         showToast('این نام کاربری قبلاً برای واحد دیگری ثبت شده است.', 'warning');
         return;
       }
+      if (occupancyType === 'tenant' && (!landlordName || !landlordPhone)) {
+        showToast('برای مستجر، نام و شماره مالک الزامی است.', 'warning');
+        return;
+      }
 
-      let nextVehicles = [];
+      let updatedCars = [];
       if (!hasNoCar) {
-        const prevCars = getUnitCars(r);
-        const prevC1 = prevCars[0] || {};
-        const prevC2 = prevCars[1] || null;
-        const blockCode = `B${BLOCKS.indexOf(r.block) + 1}`;
-        nextVehicles.push({
+        const existingCars = getUnitCars(rec);
+        const prevC1 = existingCars[0] || {};
+        const prevC2 = existingCars[1] || null;
+        const blockCode = `B${BLOCKS.indexOf(rec.block) + 1}`;
+
+        updatedCars.push({
           carIndex: 1,
           carModel: car1Model,
           plate: car1Plate,
-          qrCodeValue: prevC1.qrCodeValue || `VNK-${blockCode}-U${r.unit}-C1-${Math.floor(10000 + Math.random() * 90000)}`,
+          qrCodeValue: prevC1.qrCodeValue || `VNK-${blockCode}-U${rec.unit}-C1-${Math.floor(10000 + Math.random() * 90000)}`,
           status: prevC1.status || 'pending'
         });
+
         if (prevC2 && car2Model && car2Plate) {
-          nextVehicles.push({
+          updatedCars.push({
             carIndex: 2,
             carModel: car2Model,
             plate: car2Plate,
-            qrCodeValue: prevC2.qrCodeValue || `VNK-${blockCode}-U${r.unit}-C2-${Math.floor(10000 + Math.random() * 90000)}`,
+            qrCodeValue: prevC2.qrCodeValue || `VNK-${blockCode}-U${rec.unit}-C2-${Math.floor(10000 + Math.random() * 90000)}`,
             status: prevC2.status || 'pending'
           });
         }
       } else {
-        r.approved = true;
+        rec.approved = true;
       }
 
-      r.occupancyType = occupancyType;
-      r.ownerName = ownerName;
-      r.residentGender = residentGender;
-      r.phone = phone;
-      r.landlordName = occupancyType === 'tenant' ? landlordName : '';
-      r.landlordPhone = occupancyType === 'tenant' ? landlordPhone : '';
-      r.hasNoCar = hasNoCar;
-      if (hasNoCar) r.secondCarAllowed = false;
-      r.vehicles = nextVehicles;
-      r.username = username;
-      r.password = password;
+      rec.occupancyType = occupancyType;
+      rec.ownerName = ownerName;
+      rec.residentGender = residentGender;
+      rec.landlordName = occupancyType === 'tenant' ? landlordName : '';
+      rec.landlordPhone = occupancyType === 'tenant' ? landlordPhone : '';
+      rec.phone = phone;
+      rec.hasNoCar = hasNoCar;
+      if (hasNoCar) rec.secondCarAllowed = false;
+      rec.vehicles = updatedCars;
+      rec.username = username;
+      rec.password = password;
 
-      const actorName = currentSession?.role === 'complex_admin' ? 'مدیریت مجتمع' : (currentSession?.name || 'مدیر بلوک');
-      const roleLbl = currentSession?.role === 'complex_admin' ? 'مدیریت مجتمع' : `مدیر ${currentSession?.block || ''}`;
-      recordManagerActivity('resident', actorName, roleLbl, `ویرایش فرم واحد ${r.block} واحد ${r.unit} (${formatResidentWithGender(r)})`);
-
-      saveState([KEYS.residents, KEYS.managerLogs]);
+      saveState([KEYS.residents]);
       closeBlockResidentEdit();
-      renderBlocksResidentsManagement();
-      renderAdminResidents();
-      showToast('تغییرات مشخصات واحد با موفقیت ذخیره شد.', 'success');
+      if (selectedResidentSubTab === 'blocks') renderBlocksResidentsManagement();
+      else renderAdminResidents();
+      showToast('تغییرات فرم مشخصات واحد ذخیره شد.', 'success');
     }
 
-    function requestToggleResidentActiveWithReason(residentId) {
-      const r = residentsVehicles.find(x => x.id === residentId && x.deleted !== true);
-      if (!r) return;
+    function renderBlocksResidentsManagement() {
+      const container = document.getElementById('resident-blocks-management-container');
+      if (!container) return;
 
-      const currentlyActive = r.active !== false;
-      if (!currentlyActive) {
-        r.active = true;
-        const actorName = currentSession?.role === 'complex_admin' ? 'مدیریت مجتمع' : (currentSession?.name || 'مدیر بلوک');
-        const roleLbl = currentSession?.role === 'complex_admin' ? 'مدیریت مجتمع' : `مدیر ${currentSession?.block || ''}`;
-        recordManagerActivity('resident', actorName, roleLbl, `فعال‌سازی مجدد واحد ${r.block} واحد ${r.unit} (${formatResidentWithGender(r)})`);
-        saveState([KEYS.residents, KEYS.managerLogs]);
-        renderBlocksResidentsManagement();
-        renderAdminResidents();
-        showToast('حساب و QR خودروی واحد مجدداً فعال شد.', 'success');
+      const visibleBlocks = isSuperAdmin()
+        ? BLOCKS
+        : BLOCKS.filter(b => b === currentSession.block);
+
+      container.innerHTML = visibleBlocks.map(blockName => {
+        const blockUnits = residentsVehicles
+          .filter(r => r.block === blockName && r.deleted !== true)
+          .sort((a, b) => String(a.unit).localeCompare(String(b.unit), 'fa', { numeric: true }));
+
+        return `
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-sm font-black text-cyan-300">${escapeHtmlText(blockName)}</h4>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-900 text-amber-300 border border-slate-700 font-bold">
+                ${blockUnits.length} واحد ثبت‌شده
+              </span>
+            </div>
+
+            ${blockUnits.length === 0
+              ? '<div class="text-xs text-slate-500 py-2">واحدی در این بلوک ثبت نشده است.</div>'
+              : `<div class="space-y-2.5">
+                  ${blockUnits.map(u => {
+                    const isActive = u.active !== false;
+                    const occText = u.occupancyType === 'tenant'
+                      ? `مستجر (مالک: ${escapeHtmlText(u.landlordName)} - ${formatPhoneLink(u.landlordPhone)})`
+                      : 'مالک';
+                    const carSummary = u.hasNoCar
+                      ? 'بدون خودرو'
+                      : getUnitCars(u).map((c, idx) => `خودرو ${idx === 0 ? 'اول' : 'دوم'}: ${escapeHtmlText(c.carModel)} [${escapeHtmlText(c.plate)}]`).join(' | ');
+
+                    return `
+                      <div class="rounded-xl bg-slate-900 border ${isActive ? 'border-slate-800' : 'border-rose-500/40'} p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <div class="space-y-1">
+                          <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-black">واحد ${escapeHtmlText(u.unit)}</span>
+                            <strong class="text-white text-sm">${escapeHtmlText(formatResidentWithGender(u))}</strong>
+                            <span class="px-2 py-0.5 rounded font-bold text-[10px] ${isActive ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                              ${isActive ? 'فعال' : 'غیرفعال'}
+                            </span>
+                          </div>
+                          <div class="text-[11px] text-cyan-300">${occText} • تماس: ${formatPhoneLink(u.phone)}</div>
+                          <div class="text-[11px] text-slate-300">${carSummary || 'بدون خودرو'} • کاربر: <span class="font-mono text-amber-300">${escapeHtmlText(u.username)}</span></div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <button onclick="openBlockResidentEdit('${u.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px]">
+                            ویرایش
+                          </button>
+                          ${isActive
+                            ? `<button onclick="openResidentReasonModal('deactivate', '${u.id}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-bold text-[11px]">
+                                 غیرفعال کردن
+                               </button>`
+                            : `<button onclick="activateResidentUnitDirectly('${u.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px]">
+                                 فعال کردن
+                               </button>`}
+                          <button onclick="openResidentReasonModal('delete', '${u.id}')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-black text-[11px]">
+                            حذف
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>`}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAdminResidents() {
+      const box = document.getElementById('admin-residents-list');
+      if (!box) return;
+
+      const list = residentsVehicles.filter(r => r.deleted !== true && (!currentSession.block || r.block === currentSession.block));
+      if (list.length === 0) {
+        box.innerHTML = `<div class="rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs text-slate-400">درخواستی برای ${currentSession.block || 'مجتمع'} ثبت نشده است.</div>`;
         return;
       }
 
-      pendingReasonAction = { type: 'deactivate', residentId };
-      document.getElementById('resident-reason-title').textContent = `غیرفعال کردن واحد ${r.block} - واحد ${r.unit}`;
-      document.getElementById('resident-reason-subtitle').textContent = `ساکن: ${formatResidentWithGender(r)} — با غیرفعال کردن، حساب و QR خودرو غیرفعال می‌شوند و دلیل برای مدیریت مجتمع ثبت می‌گردد.`;
-      document.getElementById('resident-reason-confirm-btn').textContent = 'ثبت دلیل و غیرفعال کردن';
-      document.getElementById('resident-action-reason-input').value = '';
-      const box = document.getElementById('resident-reason-modal-box');
-      box.classList.remove('hidden');
-      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      box.innerHTML = list.map(r => {
+        const occText = r.occupancyType === 'tenant'
+          ? `مستجر (مالک: ${escapeHtmlText(r.landlordName)} - ${formatPhoneLink(r.landlordPhone)})`
+          : 'مالک';
+        const isActive = r.active !== false;
+        const cars = getUnitCars(r);
+        const isNoCar = Boolean(r.hasNoCar);
+        const allowSecondCar = !isNoCar && Boolean(r.secondCarAllowed);
+
+        return `
+          <div class="rounded-xl bg-slate-950 border ${isActive ? 'border-slate-800' : 'border-rose-500/40'} p-3.5 space-y-2.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <strong class="text-white text-sm">${escapeHtmlText(formatResidentWithGender(r))}</strong> •
+                <span class="text-amber-300 font-bold">${escapeHtmlText(r.block)} - واحد ${escapeHtmlText(r.unit)}</span>
+                <span class="mr-2 px-2 py-0.5 rounded text-[10px] font-bold ${isActive ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                  ${isActive ? 'حساب فعال' : 'حساب غیرفعال'}
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="openBlockResidentEdit('${r.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold text-[11px]">ویرایش</button>
+                ${isActive
+                  ? `<button onclick="openResidentReasonModal('deactivate', '${r.id}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[11px]">غیرفعال کردن</button>`
+                  : `<button onclick="activateResidentUnitDirectly('${r.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold text-[11px]">فعال کردن</button>`}
+                <button onclick="openResidentReasonModal('delete', '${r.id}')" class="px-2.5 py-1 rounded-lg bg-rose-950 hover:bg-rose-900 text-rose-300 font-bold text-[11px]">حذف</button>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-cyan-300">وضعیت: ${occText} • تماس: ${formatPhoneLink(r.phone)} • کاربر: <span class="font-mono text-slate-300">${escapeHtmlText(r.username)}</span></div>
+
+            ${!isNoCar ? `
+              <div class="pt-1">
+                <label class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 cursor-pointer select-none text-[11px] font-bold text-cyan-300">
+                  <input type="checkbox" ${allowSecondCar ? 'checked' : ''} onchange="toggleSecondCarPermission('${r.id}', this.checked)" class="w-4 h-4 rounded accent-emerald-500">
+                  <span>اجازه ثبت خودروی دوم برای این واحد</span>
+                </label>
+              </div>
+            ` : '<div class="text-[11px] text-amber-300 font-bold">واحد بدون خودرو</div>'}
+
+            ${!isNoCar ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                ${cars.map((c, idx) => {
+                  const stText = c.status === 'approved'
+                    ? '<span class="text-emerald-400 font-bold">✅ تایید شده</span>'
+                    : c.status === 'rejected'
+                    ? '<span class="text-rose-400 font-bold">❌ رد شده</span>'
+                    : '<span class="text-amber-300 font-bold">⏳ در انتظار تایید</span>';
+
+                  return `
+                    <div class="rounded-lg bg-slate-900 border border-slate-800 p-2.5 flex items-center justify-between gap-2">
+                      <div>
+                        <div class="font-bold text-white">خودرو ${idx === 0 ? 'اول' : 'دوم'}: ${escapeHtmlText(c.carModel)}</div>
+                        <div class="font-mono text-[11px] text-cyan-300">پلاک: ${escapeHtmlText(c.plate)} • ${stText}</div>
+                      </div>
+                      <div class="flex items-center gap-1">
+                        <button onclick="setVehicleStatus('${r.id}', ${c.carIndex || (idx + 1)}, 'approved')" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px]">تایید</button>
+                        <button onclick="setVehicleStatus('${r.id}', ${c.carIndex || (idx + 1)}, 'rejected')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px]">رد</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
     }
 
-    function requestDeleteResidentWithReason(residentId) {
-      const r = residentsVehicles.find(x => x.id === residentId && x.deleted !== true);
-      if (!r) return;
-
-      pendingReasonAction = { type: 'delete', residentId };
-      document.getElementById('resident-reason-title').textContent = `درخواست حذف واحد ${r.block} - واحد ${r.unit}`;
-      document.getElementById('resident-reason-subtitle').textContent = `ساکن: ${formatResidentWithGender(r)} — حساب و QR خودرو بلافاصله غیرفعال می‌شوند و درخواست حذف به مدیریت مجتمع ارسال می‌گردد.`;
-      document.getElementById('resident-reason-confirm-btn').textContent = 'ثبت دلیل و ارسال درخواست حذف';
-      document.getElementById('resident-action-reason-input').value = '';
-      const box = document.getElementById('resident-reason-modal-box');
-      box.classList.remove('hidden');
-      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    function closeResidentReasonModal() {
-      pendingReasonAction = null;
-      document.getElementById('resident-action-reason-input').value = '';
-      document.getElementById('resident-reason-modal-box')?.classList.add('hidden');
-    }
-
-    function confirmResidentReasonAction() {
-      if (!pendingReasonAction) return;
-      const reason = document.getElementById('resident-action-reason-input').value.trim();
-      if (!reason) {
-        showToast('نوشتن دلیل غیرفعال کردن یا حذف واحد الزامی است.', 'warning');
-        return;
-      }
-
-      const r = residentsVehicles.find(x => x.id === pendingReasonAction.residentId && x.deleted !== true);
-      if (!r) {
-        closeResidentReasonModal();
-        return;
-      }
-
-      const actorName = currentSession?.role === 'complex_admin' ? 'مدیریت مجتمع' : (currentSession?.name || 'مدیر بلوک');
-      const roleLbl = currentSession?.role === 'complex_admin' ? 'مدیریت مجتمع' : `مدیر ${currentSession?.block || ''}`;
-      const nowStamp = `${getFaDate()} ${getTimeHM()}`;
-
-      r.active = false;
-
-      if (pendingReasonAction.type === 'deactivate') {
-        recordManagerActivity('resident', actorName, roleLbl, `غیرفعال کردن واحد ${r.block} واحد ${r.unit} (${formatResidentWithGender(r)}) — دلیل: ${reason}`);
-        saveState([KEYS.residents, KEYS.managerLogs]);
-        closeResidentReasonModal();
-        renderBlocksResidentsManagement();
-        renderAdminResidents();
-        showToast('واحد و QR خودرو غیرفعال شدند و دلیل در گزارش ثبت گردید.', 'info');
-        return;
-      }
-
-      if (pendingReasonAction.type === 'delete') {
-        pendingDeleteRequests = pendingDeleteRequests.filter(d => !(d.residentId === r.id && d.status === 'pending'));
-        pendingDeleteRequests.unshift({
-          id: `DEL_REQ_${Date.now()}`,
-          residentId: r.id,
-          residentName: formatResidentWithGender(r),
-          block: r.block,
-          unit: r.unit,
-          reason,
-          requestedBy: `${actorName} (${roleLbl})`,
-          status: 'pending',
-          createdAt: nowStamp
-        });
-
-        recordManagerActivity('resident', actorName, roleLbl, `غیرفعال‌سازی و ارسال درخواست حذف واحد ${r.block} واحد ${r.unit} (${formatResidentWithGender(r)}) — دلیل: ${reason}`);
-        saveState([KEYS.residents, KEYS.deleteRequests, KEYS.managerLogs]);
-        updateAdminBadges();
-        closeResidentReasonModal();
-        renderBlocksResidentsManagement();
-        renderAdminResidents();
-        showToast('حساب و QR غیرفعال شد و درخواست حذف به مدیریت مجتمع ارسال گردید.', 'warning');
-      }
-    }
-
-    function confirmFinalDeleteResident(delReqId) {
-      const req = pendingDeleteRequests.find(d => d.id === delReqId);
-      if (!req) return;
-
-      const r = residentsVehicles.find(x => x.id === req.residentId);
-      if (r) {
-        r.deleted = true;
-        r.active = false;
-      }
-      req.status = 'approved';
-
-      recordManagerActivity('resident', 'مدیریت مجتمع', 'مدیریت مجتمع', `تایید حذف نهایی واحد ${req.block} واحد ${req.unit} (${req.residentName}) — دلیل: ${req.reason}`);
-      saveState([KEYS.residents, KEYS.deleteRequests, KEYS.managerLogs]);
-      updateAdminBadges();
-      renderManagerReportsSubTab();
-      renderBlocksResidentsManagement();
-      renderAdminResidents();
-      showToast('حذف نهایی واحد تایید و اعمال شد.', 'success');
-    }
-
-    function cancelDeleteRequestAndReactivate(delReqId) {
-      const req = pendingDeleteRequests.find(d => d.id === delReqId);
-      if (!req) return;
-
-      req.status = 'cancelled';
-      const r = residentsVehicles.find(x => x.id === req.residentId && x.deleted !== true);
-      if (r) {
-        r.active = true;
-      }
-
-      recordManagerActivity('resident', 'مدیریت مجتمع', 'مدیریت مجتمع', `لغو درخواست حذف و فعال‌سازی مجدد واحد ${req.block} واحد ${req.unit} (${req.residentName})`);
-      saveState([KEYS.residents, KEYS.deleteRequests, KEYS.managerLogs]);
-      updateAdminBadges();
-      renderManagerReportsSubTab();
-      renderBlocksResidentsManagement();
-      renderAdminResidents();
-      showToast('درخواست حذف لغو و حساب واحد مجدداً فعال شد.', 'info');
-    }
-
-    function approveNoCarUnit(id) {
-      const r = residentsVehicles.find(x => x.id === id);
-      if (!r) return;
-      r.approved = true;
+    function toggleSecondCarPermission(resId, allowed) {
+      const rec = residentsVehicles.find(x => x.id === resId);
+      if (!rec || !canManageResidentRecord(rec)) return;
+      rec.secondCarAllowed = Boolean(allowed);
       saveState([KEYS.residents]);
       renderAdminResidents();
-      renderBlocksResidentsManagement();
-      if (activeResidentUnitId === r.id) renderMyResidentRequest();
-      showToast(`واحد بدون خودرو (${r.block} واحد ${r.unit}) تایید شد.`, 'success');
+      showToast(allowed ? `اجازه ثبت خودروی دوم برای ${rec.block} واحد ${rec.unit} فعال شد.` : `اجازه ثبت خودروی دوم برای ${rec.block} واحد ${rec.unit} غیرفعال شد.`, 'success');
     }
 
-    function toggleSecondCarPermission(id, allowed) {
-      const r = residentsVehicles.find(x => x.id === id);
-      if (!r) return;
-      r.secondCarAllowed = Boolean(allowed);
-      saveState([KEYS.residents]);
-      renderAdminResidents();
-      if (activeResidentUnitId === r.id) renderMyResidentRequest();
-      showToast(allowed ? 'اجازه ثبت خودروی دوم برای این واحد فعال شد.' : 'اجازه ثبت خودروی دوم غیرفعال شد.', 'info');
-    }
+    function setVehicleStatus(resId, carIndex, status) {
+      const rec = residentsVehicles.find(x => x.id === resId);
+      if (!rec || !canManageResidentRecord(rec)) return;
+      const cars = getUnitCars(rec);
+      const targetCar = cars.find(c => (c.carIndex || 1) === Number(carIndex)) || cars[0];
+      if (!targetCar) return;
 
-    function setCarApproval(id, carIndex, status) {
-      const r = residentsVehicles.find(x => x.id === id);
-      if (!r) return;
-      const cars = getUnitCars(r);
-      const target = cars.find(c => c.carIndex === carIndex);
-      if (!target) return;
-
-      target.status = status;
-      if (!target.qrCodeValue) {
-        const blockCode = `B${BLOCKS.indexOf(r.block) + 1}`;
-        target.qrCodeValue = `VNK-${blockCode}-U${r.unit}-C${carIndex}-${Math.floor(10000 + Math.random() * 90000)}`;
-      }
-      r.vehicles = cars;
-      r.approved = cars.some(c => c.status === 'approved');
+      targetCar.status = status;
+      rec.vehicles = cars;
+      if (status === 'approved') rec.approved = true;
 
       saveState([KEYS.residents]);
       renderAdminResidents();
-      renderBlocksResidentsManagement();
       renderQrTabSections();
-      if (activeResidentUnitId === r.id) renderMyResidentRequest();
-      showToast(status === 'approved' ? `خودرو ${carIndex === 1 ? 'اول' : 'دوم'} تایید و QR صادر شد.` : `خودرو ${carIndex === 1 ? 'اول' : 'دوم'} رد شد.`, status === 'approved' ? 'success' : 'warning');
+      if (activeResidentUnitId === rec.id) renderMyResidentRequest();
+      showToast(status === 'approved' ? `خودرو ${carIndex === 2 ? 'دوم' : 'اول'} تایید و QR صادر شد.` : `خودرو ${carIndex === 2 ? 'دوم' : 'اول'} رد شد.`, status === 'approved' ? 'success' : 'info');
     }
 
     function toggleQrSection(sectionKey) {
+      if (!Object.prototype.hasOwnProperty.call(qrSectionVisibility, sectionKey)) return;
       qrSectionVisibility[sectionKey] = !qrSectionVisibility[sectionKey];
       renderQrTabSections();
-      refreshIconsSafely();
     }
 
     function renderQrTabSections() {
-      ['attendance', 'stations', 'residents'].forEach(key => {
-        const sec = document.getElementById(`qr-section-${key}`);
-        const st = document.getElementById(`status-qr-${key}`);
-        const isVis = Boolean(qrSectionVisibility[key]);
-        if (sec) sec.classList.toggle('hidden', !isVis);
-        if (st) {
-          st.textContent = isVis ? 'نمایش داده‌شده (برای مخفی کردن کلیک کنید)' : 'مخفی (برای نمایش کلیک کنید)';
-          st.className = isVis ? 'text-[11px] text-emerald-400 font-bold' : 'text-[11px] text-slate-400';
+      if (!isSuperAdmin()) return;
+
+      const attSec = document.getElementById('qr-section-attendance');
+      const attStatus = document.getElementById('status-qr-attendance');
+      if (attSec && attStatus) {
+        attSec.classList.toggle('hidden', !qrSectionVisibility.attendance);
+        attStatus.textContent = qrSectionVisibility.attendance ? 'نمایش داده شده' : 'مخفی (برای نمایش کلیک کنید)';
+        if (qrSectionVisibility.attendance) {
+          safeRenderQr(document.getElementById('attendance-qr-box'), ATTENDANCE_QR_CODE, 130);
         }
-      });
-
-      if (qrSectionVisibility.attendance) {
-        safeRenderQr(document.getElementById('attendance-qr-box'), ATTENDANCE_QR_CODE, 130);
       }
 
-      if (qrSectionVisibility.stations) {
-        const stGrid = document.getElementById('station-qr-grid');
-        stGrid.innerHTML = stationsList.map((st, idx) => {
-          const jsTitle = JSON.stringify(`${idx + 1}. ${st.name}`);
-          const jsSub = JSON.stringify(`محدوده: ${st.block || ''}`);
-          const jsFile = JSON.stringify(`vanak-qr-station-0${idx + 1}.png`);
-          return `
-            <div class="rounded-xl bg-white text-slate-950 p-3 flex flex-col items-center text-center space-y-1.5">
-              <div class="text-xs font-black">${idx + 1}. ${escapeHtmlText(st.name)}</div>
-              <div class="text-[10px] text-slate-600 font-bold">${escapeHtmlText(st.block || '')}</div>
-              <div id="st-qr-item-${st.id}"></div>
-              <div class="font-mono text-[10px] font-bold">${escapeHtmlText(st.id)}</div>
-              <button onclick="downloadHighResQrImage('${st.id}', ${jsTitle}, ${jsSub}, ${jsFile})" class="w-full py-1.5 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] flex items-center justify-center gap-1">
-                <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i>
-                <span>ذخیره عکس در گالری</span>
-              </button>
-            </div>
-          `;
-        }).join('');
-        stationsList.forEach(st => {
-          safeRenderQr(document.getElementById(`st-qr-item-${st.id}`), st.id, 100);
-        });
+      const stSec = document.getElementById('qr-section-stations');
+      const stStatus = document.getElementById('status-qr-stations');
+      const stGrid = document.getElementById('station-qr-grid');
+      if (stSec && stStatus && stGrid) {
+        stSec.classList.toggle('hidden', !qrSectionVisibility.stations);
+        stStatus.textContent = qrSectionVisibility.stations ? 'نمایش داده شده' : 'مخفی (برای نمایش کلیک کنید)';
+        if (qrSectionVisibility.stations) {
+          stGrid.innerHTML = stationsList.map((st, idx) => {
+            const jsTitle = JSON.stringify(`${idx + 1}. ${st.name}`);
+            const jsSub = JSON.stringify(`محدوده: ${st.block || ''}`);
+            const jsFile = JSON.stringify(`vanak-qr-station-0${idx + 1}.png`);
+            const jsId = JSON.stringify(st.id);
+            return `
+              <div class="rounded-xl bg-white text-slate-950 p-3 flex flex-col items-center text-center space-y-1.5">
+                <div class="text-xs font-black">${idx + 1}. ${escapeHtmlText(st.name)}</div>
+                <div class="text-[10px] text-slate-600 font-bold">${escapeHtmlText(st.block || '')}</div>
+                <div id="st-qr-${idx}"></div>
+                <div class="font-mono text-[11px] font-bold">${escapeHtmlText(st.id)}</div>
+                <button onclick="downloadHighResQrImage(${jsId}, ${jsTitle}, ${jsSub}, ${jsFile})" class="w-full py-1.5 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-black text-[11px] flex items-center justify-center gap-1">
+                  <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i>
+                  <span>ذخیره عکس در گالری</span>
+                </button>
+              </div>
+            `;
+          }).join('');
+          stationsList.forEach((st, idx) => safeRenderQr(document.getElementById(`st-qr-${idx}`), st.id, 108));
+        }
       }
 
-      if (qrSectionVisibility.residents) {
-        const resGrid = document.getElementById('issued-residents-qr-grid');
-        const approvedEntries = [];
-        residentsVehicles
-          .filter(r => r.deleted !== true && r.active !== false && !r.hasNoCar)
-          .forEach(r => {
-            getUnitCars(r)
-              .filter(c => c.status === 'approved')
-              .forEach(c => {
-                approvedEntries.push({ rec: r, car: c });
-              });
+      const resSec = document.getElementById('qr-section-residents');
+      const resStatus = document.getElementById('status-qr-residents');
+      const resGrid = document.getElementById('issued-residents-qr-grid');
+      if (resSec && resStatus && resGrid) {
+        resSec.classList.toggle('hidden', !qrSectionVisibility.residents);
+        resStatus.textContent = qrSectionVisibility.residents ? 'نمایش داده شده' : 'مخفی (برای نمایش کلیک کنید)';
+        if (qrSectionVisibility.residents) {
+          const issuedEntries = [];
+          residentsVehicles.filter(r => r.deleted !== true && r.active !== false && !r.hasNoCar).forEach(r => {
+            getUnitCars(r).filter(c => c.status === 'approved').forEach((c, cIdx) => {
+              issuedEntries.push({ unitRec: r, car: c, carLabel: c.carIndex === 2 || cIdx === 1 ? 'خودرو دوم' : 'خودرو اول' });
+            });
           });
 
-        resGrid.innerHTML = approvedEntries.length === 0
-          ? '<div class="col-span-full text-xs text-slate-500">هنوز QR خودروی تاییدشده‌ای صادر نشده است.</div>'
-          : approvedEntries.map(({ rec, car }, idx) => {
-              const jsTitle = JSON.stringify(`${rec.block} واحد ${rec.unit} — ${formatResidentWithGender(rec)}`);
-              const jsSub = JSON.stringify(`پلاک: ${car.plate}`);
-              const jsFile = JSON.stringify(`vanak-qr-car-${rec.unit}-c${car.carIndex}-${idx + 1}.png`);
+          if (issuedEntries.length === 0) {
+            resGrid.innerHTML = '<div class="col-span-full text-xs text-slate-400">هنوز QR کد تاییدشده‌ای برای خودروهای ساکنین صادر نشده است.</div>';
+          } else {
+            resGrid.innerHTML = issuedEntries.map((item, idx) => {
+              const r = item.unitRec;
+              const c = item.car;
+              const jsTitle = JSON.stringify(`${r.block} واحد ${r.unit} (${item.carLabel})`);
+              const jsSub = JSON.stringify(`${formatResidentWithGender(r)} | پلاک: ${c.plate}`);
+              const jsFile = JSON.stringify(`vanak-qr-car-${r.block}-u${r.unit}-c${c.carIndex || (idx + 1)}.png`);
+              const jsQr = JSON.stringify(c.qrCodeValue);
               return `
-                <div class="rounded-xl bg-white text-slate-950 p-3 flex flex-col items-center text-center space-y-1">
-                  <div class="text-xs font-black">${escapeHtmlText(rec.block)} واحد ${escapeHtmlText(rec.unit)} (خودرو ${car.carIndex === 1 ? 'اول' : 'دوم'})</div>
-                  <div class="text-[11px] font-bold">${escapeHtmlText(formatResidentWithGender(rec))}</div>
-                  <div class="text-[10px] font-mono">${escapeHtmlText(car.plate)}</div>
-                  <div id="res-qr-item-${idx}"></div>
-                  <div class="font-mono text-[10px]">${escapeHtmlText(car.qrCodeValue)}</div>
-                  <button onclick="downloadHighResQrImage('${car.qrCodeValue}', ${jsTitle}, ${jsSub}, ${jsFile})" class="w-full py-1.5 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] flex items-center justify-center gap-1 mt-1">
+                <div class="rounded-xl bg-white text-slate-950 p-3 flex flex-col items-center text-center space-y-1.5">
+                  <div class="text-xs font-black">${escapeHtmlText(r.block)} واحد ${escapeHtmlText(r.unit)} (${item.carLabel})</div>
+                  <div class="text-[11px] font-bold">${escapeHtmlText(formatResidentWithGender(r))}</div>
+                  <div class="text-[11px] font-mono">${escapeHtmlText(c.plate)}</div>
+                  <div id="res-issued-qr-${idx}"></div>
+                  <div class="font-mono text-[10px] font-bold">${escapeHtmlText(c.qrCodeValue)}</div>
+                  <button onclick="downloadHighResQrImage(${jsQr}, ${jsTitle}, ${jsSub}, ${jsFile})" class="w-full py-1.5 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-black text-[11px] flex items-center justify-center gap-1">
                     <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i>
                     <span>ذخیره عکس در گالری</span>
                   </button>
                 </div>
               `;
             }).join('');
-
-        approvedEntries.forEach(({ car }, idx) => {
-          safeRenderQr(document.getElementById(`res-qr-item-${idx}`), car.qrCodeValue, 100);
-        });
+            issuedEntries.forEach((item, idx) => safeRenderQr(document.getElementById(`res-issued-qr-${idx}`), item.car.qrCodeValue, 108));
+          }
+        }
       }
 
       refreshIconsSafely();
@@ -6039,30 +5976,28 @@
 
     function printStationsAndAttendanceQr() {
       const pz = document.getElementById('print-zone');
-      const cardsHtml = [
-        `<div class="printable-card">
-           <div style="font-weight:900;font-size:13px;margin-bottom:4px;">حضور و غیاب نگهبان مجتمع ونک</div>
-           <div style="font-size:11px;margin-bottom:6px;">شروع شیفت روز و شب</div>
-           <div id="pqr-att" style="display:flex;justify-content:center;margin:6px 0;"></div>
-           <div style="font-family:monospace;font-size:10px;font-weight:700;">${ATTENDANCE_QR_CODE}</div>
-         </div>`,
-        ...stationsList.map((st, idx) => `
-          <div class="printable-card">
-            <div style="font-weight:900;font-size:13px;margin-bottom:4px;">${idx + 1}. ${st.name}</div>
-            <div style="font-size:11px;margin-bottom:6px;">محدوده: ${st.block || ''}</div>
-            <div id="pqr-st-${idx}" style="display:flex;justify-content:center;margin:6px 0;"></div>
-            <div style="font-family:monospace;font-size:10px;font-weight:700;">${st.id}</div>
-          </div>
-        `)
-      ].join('');
+      const stationCards = stationsList.map((st, idx) => `
+        <div class="printable-card">
+          <div style="font-weight:900;font-size:13px;margin-bottom:4px;">${idx + 1}. ${st.name}</div>
+          <div style="font-size:11px;margin-bottom:6px;">محدوده: ${st.block || ''}</div>
+          <div id="print-st-qr-${idx}" style="display:flex;justify-content:center;margin:6px 0;"></div>
+          <div style="font-family:monospace;font-size:11px;font-weight:700;">${st.id}</div>
+        </div>
+      `).join('');
 
-      pz.innerHTML = cardsHtml;
+      pz.innerHTML = `
+        <div class="printable-card">
+          <div style="font-weight:900;font-size:13px;margin-bottom:4px;">حضور و غیاب نگهبان مجتمع ونک</div>
+          <div style="font-size:11px;margin-bottom:6px;">شروع شیفت روز و شب</div>
+          <div id="print-att-qr" style="display:flex;justify-content:center;margin:6px 0;"></div>
+          <div style="font-family:monospace;font-size:11px;font-weight:700;">${ATTENDANCE_QR_CODE}</div>
+        </div>
+        ${stationCards}
+      `;
       pz.classList.remove('hidden');
 
-      safeRenderQr(document.getElementById('pqr-att'), ATTENDANCE_QR_CODE, 120);
-      stationsList.forEach((st, idx) => {
-        safeRenderQr(document.getElementById(`pqr-st-${idx}`), st.id, 120);
-      });
+      safeRenderQr(document.getElementById('print-att-qr'), ATTENDANCE_QR_CODE, 120);
+      stationsList.forEach((st, idx) => safeRenderQr(document.getElementById(`print-st-qr-${idx}`), st.id, 120));
 
       setTimeout(() => {
         window.print();
@@ -6074,188 +6009,51 @@
     }
 
     function saveResidentBroadcastMessage() {
-      if (currentSession?.role !== 'complex_admin') return;
+      if (!isSuperAdmin()) return;
       complexSettings.residentMessage = document.getElementById('cfg-resident-message').value.trim();
       saveState([KEYS.settings]);
       showToast('پیام مدیریت برای پنل ساکنین ذخیره شد.', 'success');
     }
 
     function saveResidentRulesText() {
-      if (currentSession?.role !== 'complex_admin') return;
-      const txt = document.getElementById('cfg-resident-rules').value.trim();
-      if (!txt) {
+      if (!isSuperAdmin()) return;
+      const val = document.getElementById('cfg-resident-rules').value.trim();
+      if (!val) {
         showToast('متن قوانین نمی‌تواند خالی باشد.', 'warning');
         return;
       }
-      complexSettings.rulesText = txt;
+      complexSettings.rulesText = val;
       const rulesBox = document.getElementById('resident-register-rules-body');
-      if (rulesBox) rulesBox.textContent = txt;
+      if (rulesBox) rulesBox.textContent = val;
       saveState([KEYS.settings]);
-      showToast('قوانین و مقررات مجتمع ذخیره و در فرم ثبت نام ساکنین به‌روزرسانی شد.', 'success');
-    }
-
-    function collectFullBackupData() {
-      return {
-        exportedAt: new Date().toISOString(),
-        appVersion,
-        complexManager,
-        blockManagers,
-        managerRoleRequests,
-        residentSystemNotices,
-        pendingDeleteRequests,
-        managerActivityLogs,
-        managersSupportChat,
-        blockResidentChats,
-        guardsList,
-        guardLeavesList,
-        stationsList,
-        residentsVehicles,
-        attendanceLogs,
-        patrolLogs,
-        violationsList,
-        complexSettings
-      };
-    }
-
-    function applyImportedBackupData(data) {
-      if (!data || typeof data !== 'object') return;
-      if (data.appVersion) appVersion = String(data.appVersion);
-      if (data.complexManager) complexManager = { ...data.complexManager, name: 'مدیریت مجتمع' };
-      if (Array.isArray(data.blockManagers)) blockManagers = data.blockManagers;
-      if (Array.isArray(data.managerRoleRequests)) managerRoleRequests = data.managerRoleRequests;
-      if (Array.isArray(data.residentSystemNotices)) residentSystemNotices = data.residentSystemNotices;
-      if (Array.isArray(data.pendingDeleteRequests)) pendingDeleteRequests = data.pendingDeleteRequests;
-      if (Array.isArray(data.managerActivityLogs)) managerActivityLogs = data.managerActivityLogs;
-      if (Array.isArray(data.managersSupportChat)) managersSupportChat = data.managersSupportChat;
-      if (data.blockResidentChats && typeof data.blockResidentChats === 'object') {
-        blockResidentChats = data.blockResidentChats;
-        BLOCKS.forEach(b => { if (!Array.isArray(blockResidentChats[b])) blockResidentChats[b] = []; });
-      }
-      if (Array.isArray(data.guardsList)) guardsList = data.guardsList;
-      if (Array.isArray(data.guardLeavesList)) guardLeavesList = data.guardLeavesList;
-      if (Array.isArray(data.stationsList)) stationsList = data.stationsList;
-      if (Array.isArray(data.residentsVehicles)) residentsVehicles = data.residentsVehicles;
-      if (Array.isArray(data.attendanceLogs)) attendanceLogs = data.attendanceLogs;
-      if (Array.isArray(data.patrolLogs)) patrolLogs = data.patrolLogs;
-      if (Array.isArray(data.violationsList)) violationsList = data.violationsList;
-      if (data.complexSettings) {
-        complexSettings = data.complexSettings;
-        if (!complexSettings.rulesText) complexSettings.rulesText = DEFAULT_RULES_TEXT;
-      }
-
-      saveState();
-      syncVersionBadge();
-      updateAdminBadges();
-    }
-
-    function downloadJsonBackup() {
-      const payload = JSON.stringify(collectFullBackupData(), null, 2);
-      const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `vanak-backup-${appVersion}-${Date.now()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('فایل پشتیبان JSON دانلود شد.', 'success');
-    }
-
-    function downloadCurrentHtmlWithData() {
-      const snapshotJson = JSON.stringify(collectFullBackupData()).replace(/<\/script>/gi, '<\\/script>');
-      const bootScript = `\n<script id="vanak-embedded-backup" type="application/json">${snapshotJson}<\/script>\n<script>(function(){try{var el=document.getElementById('vanak-embedded-backup');if(el&&el.textContent){var d=JSON.parse(el.textContent);if(d&&d.appVersion){localStorage.setItem('${KEYS.appVersion}',d.appVersion);}if(d&&d.complexManager){localStorage.setItem('${KEYS.complexMgr}',JSON.stringify(d.complexManager));}if(d&&d.blockManagers){localStorage.setItem('${KEYS.blockMgrs}',JSON.stringify(d.blockManagers));}if(d&&d.managerRoleRequests){localStorage.setItem('${KEYS.managerRequests}',JSON.stringify(d.managerRoleRequests));}if(d&&d.residentSystemNotices){localStorage.setItem('${KEYS.residentNotices}',JSON.stringify(d.residentSystemNotices));}if(d&&d.pendingDeleteRequests){localStorage.setItem('${KEYS.deleteRequests}',JSON.stringify(d.pendingDeleteRequests));}if(d&&d.managerActivityLogs){localStorage.setItem('${KEYS.managerLogs}',JSON.stringify(d.managerActivityLogs));}if(d&&d.managersSupportChat){localStorage.setItem('${KEYS.managersSupportChat}',JSON.stringify(d.managersSupportChat));}if(d&&d.blockResidentChats){localStorage.setItem('${KEYS.blockResidentChats}',JSON.stringify(d.blockResidentChats));}if(d&&d.guardsList){localStorage.setItem('${KEYS.guards}',JSON.stringify(d.guardsList));}if(d&&d.guardLeavesList){localStorage.setItem('${KEYS.guardLeaves}',JSON.stringify(d.guardLeavesList));}if(d&&d.stationsList){localStorage.setItem('${KEYS.stations}',JSON.stringify(d.stationsList));}if(d&&d.residentsVehicles){localStorage.setItem('${KEYS.residents}',JSON.stringify(d.residentsVehicles));}if(d&&d.attendanceLogs){localStorage.setItem('${KEYS.attendanceLogs}',JSON.stringify(d.attendanceLogs));}if(d&&d.patrolLogs){localStorage.setItem('${KEYS.patrolLogs}',JSON.stringify(d.patrolLogs));}if(d&&d.violationsList){localStorage.setItem('${KEYS.violations}',JSON.stringify(d.violationsList));}if(d&&d.complexSettings){localStorage.setItem('${KEYS.settings}',JSON.stringify(d.complexSettings));}}}catch(_){}})();<\/script>\n`;
-      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace('</body>', bootScript + '</body>');
-      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `vanak-app-${appVersion}.html`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('فایل کامل HTML همراه با تمام اطلاعات دانلود شد.', 'success');
-    }
-
-    function applyHtmlAppUpdate() {
-      const fileInput = document.getElementById('update-html-file-input');
-      const file = fileInput?.files?.[0];
-      if (!file) {
-        showToast('ابتدا فایل HTML نسخه جدید را انتخاب کنید.', 'warning');
-        return;
-      }
-
-      const customVer = document.getElementById('update-new-version-input').value.trim();
-      const reader = new FileReader();
-      reader.onload = () => {
-        const htmlText = String(reader.result || '');
-        if (!htmlText.includes('<html') && !htmlText.includes('<!DOCTYPE html')) {
-          showToast('فایل انتخاب‌شده یک فایل HTML معتبر نیست.', 'error');
-          return;
-        }
-
-        const nextVer = customVer || (() => {
-          const m = appVersion.match(/^v(\d+)\.(\d+)$/i);
-          if (m) return `v${m[1]}.${parseInt(m[2], 10) + 1}`;
-          return `${appVersion}-upd`;
-        })();
-
-        appVersion = nextVer;
-        saveState();
-
-        const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        showToast(`آپدیت به نسخه ${nextVer} آماده شد و تمام اطلاعات حفظ شدند.`, 'success');
-        setTimeout(() => {
-          window.location.href = url;
-        }, 600);
-      };
-      reader.readAsText(file, 'utf-8');
-    }
-
-    function restoreJsonBackup() {
-      const fileInput = document.getElementById('restore-json-file-input');
-      const file = fileInput?.files?.[0];
-      if (!file) {
-        showToast('ابتدا فایل پشتیبان JSON را انتخاب کنید.', 'warning');
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || '{}'));
-          applyImportedBackupData(parsed);
-          showToast('اطلاعات پشتیبان با موفقیت بازیابی شد.', 'success');
-        } catch (_) {
-          showToast('فایل JSON معتبر نیست.', 'error');
-        }
-      };
-      reader.readAsText(file, 'utf-8');
+      showToast('قوانین و مقررات مجتمع ذخیره شد.', 'success');
     }
 
     async function initApp() {
+      const now = new Date();
+      updateClockAndDateDisplay(now);
+      lastShiftCheckMinuteKey = `${getFaDate(now)}_${now.getHours()}_${now.getMinutes()}`;
+      checkShiftStartDelayReports(now);
+
       const remoteMap = await fetchInitialSupabaseState();
       if (remoteMap) {
         applySupabaseDataMap(remoteMap);
       }
+
       subscribeSupabaseRealtime();
-
-      syncVersionBadge();
-      updateAdminBadges();
       startStationTimerTicker();
+      refreshAllCaptchas();
+      updateAllLockStatuses();
+      updateAdminBadges();
+      refreshIconsSafely();
 
-      if (rememberedAuth && rememberedAuth.kind === 'mgmt') {
-        handleManagementLogin(rememberedAuth);
-        return;
+      if (rememberedAuth && rememberedAuth.username && rememberedAuth.password) {
+        if (rememberedAuth.kind === 'mgmt') {
+          handleManagementLogin(rememberedAuth);
+        } else if (rememberedAuth.kind === 'guard') {
+          handleGuardLogin(rememberedAuth);
+        }
       }
-      if (rememberedAuth && rememberedAuth.kind === 'guard') {
-        handleGuardLogin(rememberedAuth);
-        return;
-      }
-
-      goHome();
     }
 
     initApp();
