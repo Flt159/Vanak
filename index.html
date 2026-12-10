@@ -711,17 +711,6 @@
         </div>
       </div>
 
-      <section class="rounded-2xl bg-slate-900 border border-violet-500/35 p-4 space-y-3">
-        <div>
-          <h3 class="text-sm font-black text-violet-300">تحویل شیفت نگهبانی</h3>
-          <p class="text-[11px] text-slate-400">ثبت وضعیت شیفت و مواردی که باید به نگهبان بعدی منتقل شود.</p>
-        </div>
-        <input id="handover-receiver" placeholder="نام نگهبان تحویل‌گیرنده" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
-        <textarea id="handover-notes" rows="2" placeholder="وضعیت محوطه، موارد باز، نکات مهم..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"></textarea>
-        <button type="button" onclick="submitShiftHandover()" class="rounded-lg bg-violet-500 hover:bg-violet-400 text-white text-xs font-black px-4 py-2">ثبت تحویل شیفت</button>
-        <div id="guard-handover-history" class="space-y-2"></div>
-      </section>
-
       <div id="guard-leave-box" class="hidden rounded-2xl bg-slate-900 border border-amber-500/40 p-4 sm:p-5 space-y-4 shadow-xl">
         <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
           <div>
@@ -994,10 +983,6 @@
             <div id="admin-attendance-logs" class="mt-2 space-y-1.5 text-xs"></div>
           </div>
           <div class="pt-3 border-t border-slate-800">
-            <h4 class="text-xs sm:text-sm font-bold text-violet-300">تاریخچه تحویل شیفت نگهبانان</h4>
-            <div id="admin-handover-history" class="mt-2 space-y-2 text-xs"></div>
-          </div>
-          <div class="pt-3 border-t border-slate-800">
             <h4 class="text-xs sm:text-sm font-bold text-white">سوابق گشت ساعتی، مغایرت اسکن و تاخیرات در ایستگاه‌ها</h4>
             <div id="admin-patrol-logs" class="mt-2 space-y-1.5 text-xs"></div>
           </div>
@@ -1097,36 +1082,6 @@
 
       <!-- سربرگ: ساکنین -->
       <div role="tabpanel" id="apanel-residents" class="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-5">
-
-        <!-- قابلیت جدید: وضعیت سکونت ۸۴ واحد -->
-        <section class="rounded-xl border border-cyan-500/30 bg-slate-950 p-3.5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-black text-cyan-300">وضعیت سکونت ۸۴ واحد مجتمع</h3>
-              <p class="text-[11px] text-slate-400">مدیر بلوک فقط وضعیت واحدهای بلوک خودش را می‌بیند و تغییر می‌دهد.</p>
-            </div>
-            <span id="unit-occupancy-summary" class="text-xs font-bold text-emerald-300"></span>
-          </div>
-          <div id="unit-occupancy-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2"></div>
-        </section>
-
-        <!-- قابلیت جدید: خرابی و تعمیرات -->
-        <section class="rounded-xl border border-amber-500/30 bg-slate-950 p-3.5 space-y-3">
-          <div>
-            <h3 class="text-sm font-black text-amber-300">ثبت خرابی و پیگیری تعمیرات</h3>
-            <p class="text-[11px] text-slate-400">گزارش‌ها در همین پنل ثبت می‌شوند؛ مدیر مجتمع یا مدیر همان بلوک وضعیت را پیگیری می‌کند.</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-            <select id="maintenance-block" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"></select>
-            <input id="maintenance-location" placeholder="محل خرابی (مثلاً ورودی)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
-            <select id="maintenance-priority" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
-              <option value="normal">عادی</option><option value="urgent">فوری</option>
-            </select>
-            <button type="button" onclick="submitMaintenanceTicket()" class="rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black px-3 py-2">ثبت گزارش خرابی</button>
-          </div>
-          <textarea id="maintenance-description" rows="2" placeholder="شرح خرابی و توضیحات لازم..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"></textarea>
-          <div id="maintenance-ticket-list" class="space-y-2"></div>
-        </section>
 
         <div role="tablist" class="flex flex-wrap gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
           <button type="button" role="tab" onclick="switchResidentSubTab('vehicle-reg')" id="rsub-vehicle-reg" class="flex-1 min-w-[120px] py-2 px-3 rounded-xl text-xs font-black bg-cyan-500 text-slate-950">
@@ -1376,9 +1331,9 @@
 
   <script>
     const SUPABASE_URL = 'https://htzkrdcmemhgtilzvvoz.supabase.co';
-    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_HZolZGA_zCKdfrTY4Qsdig_9UnbPlo1';
+    const SUPABASE_ANON_KEY = 'sb_publishable_HZolZGA_zCKdfrTY4Qsdig_9UnbPlo1';
     const sbClient = (window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR-PROJECT-ID'))
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
 
     const BLOCKS = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7'];
@@ -1423,9 +1378,6 @@
       guardLeaves: 'vanak_v00_guard_leaves',
       residents: 'vanak_v00_residents',
       attendanceLogs: 'vanak_v00_attendance_logs',
-      unitOccupancy: 'vanak_v00_unit_occupancy',
-      shiftHandovers: 'vanak_v00_shift_handovers',
-      maintenanceTickets: 'vanak_v00_maintenance_tickets',
       patrolLogs: 'vanak_v00_patrol_logs',
       violations: 'vanak_v00_violations',
       stations: 'vanak_v00_stations',
@@ -1637,12 +1589,6 @@
 
     let attendanceLogs = safeJsonParse(localStorage.getItem(KEYS.attendanceLogs), []);
     if (!Array.isArray(attendanceLogs)) attendanceLogs = [];
-    let unitOccupancy = safeJsonParse(localStorage.getItem(KEYS.unitOccupancy), {});
-    if (!unitOccupancy || typeof unitOccupancy !== 'object' || Array.isArray(unitOccupancy)) unitOccupancy = {};
-    let shiftHandovers = safeJsonParse(localStorage.getItem(KEYS.shiftHandovers), []);
-    if (!Array.isArray(shiftHandovers)) shiftHandovers = [];
-    let maintenanceTickets = safeJsonParse(localStorage.getItem(KEYS.maintenanceTickets), []);
-    if (!Array.isArray(maintenanceTickets)) maintenanceTickets = [];
 
     let patrolLogs = safeJsonParse(localStorage.getItem(KEYS.patrolLogs), []);
     if (!Array.isArray(patrolLogs)) patrolLogs = [];
@@ -1787,9 +1733,6 @@
       [KEYS.stations]: () => stationsList,
       [KEYS.residents]: () => residentsVehicles,
       [KEYS.attendanceLogs]: () => attendanceLogs,
-      [KEYS.unitOccupancy]: () => unitOccupancy,
-      [KEYS.shiftHandovers]: () => shiftHandovers,
-      [KEYS.maintenanceTickets]: () => maintenanceTickets,
       [KEYS.patrolLogs]: () => patrolLogs,
       [KEYS.violations]: () => violationsList,
       [KEYS.settings]: () => complexSettings,
@@ -1877,15 +1820,6 @@
         } else if (key === KEYS.attendanceLogs && Array.isArray(val)) {
           attendanceLogs = val;
           localStorage.setItem(KEYS.attendanceLogs, JSON.stringify(attendanceLogs));
-        } else if (key === KEYS.unitOccupancy && val && typeof val === 'object' && !Array.isArray(val)) {
-          unitOccupancy = val;
-          localStorage.setItem(KEYS.unitOccupancy, JSON.stringify(unitOccupancy));
-        } else if (key === KEYS.shiftHandovers && Array.isArray(val)) {
-          shiftHandovers = val;
-          localStorage.setItem(KEYS.shiftHandovers, JSON.stringify(shiftHandovers));
-        } else if (key === KEYS.maintenanceTickets && Array.isArray(val)) {
-          maintenanceTickets = val;
-          localStorage.setItem(KEYS.maintenanceTickets, JSON.stringify(maintenanceTickets));
         } else if (key === KEYS.patrolLogs && Array.isArray(val)) {
           patrolLogs = val.map(p => ({
             ...p,
@@ -1932,7 +1866,6 @@
 
     function refreshActiveUiAfterRemoteChange(changedKey) {
       updateAdminBadges();
-      initNewFeatureControls();
       if (changedKey === KEYS.managersSupportChat && document.getElementById('support-chat-messages-list')) {
         renderSupportChatMessages();
       }
@@ -3230,7 +3163,6 @@
 
     function renderGuardPanel() {
       if (!currentSession || currentSession.role !== 'guard') return;
-      renderShiftHandoverHistory();
 
       const guardRec = guardsList.find(x => x.id === currentSession.id);
       const guardName = currentSession.fullName;
@@ -3327,6 +3259,16 @@
       refreshIconsSafely();
     }
 
+    // زمان معتبر اسکن فقط از ساعت دیتابیس Supabase گرفته می‌شود.
+    async function getVanakServerNow() {
+      if (!sbClient) throw new Error('اتصال به Supabase برقرار نیست.');
+      const { data, error } = await sbClient.rpc('vanak_server_now');
+      if (error || !data) throw new Error('دریافت ساعت سرور ناموفق بود.');
+      const serverDate = new Date(data);
+      if (Number.isNaN(serverDate.getTime())) throw new Error('ساعت دریافتی سرور معتبر نیست.');
+      return serverDate;
+    }
+
     function submitAttendanceQr() {
       const code = document.getElementById('attendance-qr-input').value.trim().toUpperCase();
       if (!code) {
@@ -3334,17 +3276,6 @@
         return;
       }
       processAttendanceScan(code);
-    }
-
-    async function getAuthoritativeServerTime() {
-      if (!sbClient) throw new Error('اتصال Supabase برقرار نیست؛ ثبت زمان سرور ممکن نیست.');
-      const { data, error } = await sbClient.rpc('vanak_server_now');
-      if (error) throw new Error('تابع زمان سرور نصب نشده یا دسترسی ندارد. ابتدا SQL همراه فایل را در Supabase اجرا کنید.');
-      const stamp = Array.isArray(data) ? data[0] : data;
-      const iso = typeof stamp === 'string' ? stamp : (stamp && (stamp.now || stamp.server_time || stamp.vanak_server_now));
-      const parsed = new Date(iso);
-      if (!iso || Number.isNaN(parsed.getTime())) throw new Error('زمان معتبر از سرور دریافت نشد.');
-      return parsed;
     }
 
     async function processAttendanceScan(rawCode) {
@@ -3356,8 +3287,8 @@
       }
 
       let now;
-      try { now = await getAuthoritativeServerTime(); } catch (err) { showToast(err.message || 'خطا در دریافت زمان سرور.', 'error'); return; }
-      const serverTimestamp = now.toISOString();
+      try { now = await getVanakServerNow(); }
+      catch (err) { showToast(err.message || 'ساعت سرور در دسترس نیست؛ ثبت انجام نشد.', 'error'); return; }
       const today = getFaDate(now);
       const timeNow = getTimeHM(now);
       const shift = currentSession.shift;
@@ -3374,7 +3305,6 @@
         zone: 'همه محدوده‌ها',
         date: today,
         time: timeNow,
-        serverTimestamp,
         onTimeFirstHour,
         isMissedShiftStart: false,
         delayReason: onTimeFirstHour ? '' : 'ثبت حضور خارج از بازه ساعت اول شروع شیفت'
@@ -3467,8 +3397,8 @@
       }
 
       let now;
-      try { now = await getAuthoritativeServerTime(); } catch (err) { showToast(err.message || 'خطا در دریافت زمان سرور.', 'error'); return; }
-      const serverTimestamp = now.toISOString();
+      try { now = await getVanakServerNow(); }
+      catch (err) { showToast(err.message || 'ساعت سرور در دسترس نیست؛ ثبت انجام نشد.', 'error'); return; }
       const today = getFaDate(now);
       const timeNow = getTimeHM(now);
       const slot = getCurrentHourSlotLabel(now);
@@ -3509,7 +3439,6 @@
         slotLabel: slot,
         date: today,
         time: timeNow,
-        serverTimestamp,
         scannedAtMs: Date.now(),
         delayedSeconds,
         anomalyReason
@@ -3806,7 +3735,6 @@
         switchAdminTab('residents');
       }
       updateAdminBadges();
-      initNewFeatureControls();
       refreshIconsSafely();
     }
 
@@ -5414,118 +5342,7 @@
       refreshIconsSafely();
     }
 
-
-    /* ================= قابلیت‌های تکمیلی مجتمع ونک ================= */
-    function getFeatureScopedBlocks() {
-      if (currentSession && currentSession.role === 'block_admin') return [normalizeBlockCode(currentSession.block)];
-      return BLOCKS.slice();
-    }
-    function getUnitRecord(block, unit) {
-      return residentsVehicles.find(r => r.deleted !== true && normalizeBlockCode(r.block) === block && String(r.unit) === String(unit));
-    }
-    function getUnitOccupancy(block, unit) {
-      const key = `${block}-${unit}`;
-      if (unitOccupancy[key] === 'occupied' || unitOccupancy[key] === 'vacant') return unitOccupancy[key];
-      const rec = getUnitRecord(block, unit);
-      return rec && rec.active !== false ? 'occupied' : 'vacant';
-    }
-    function renderUnitOccupancy() {
-      const box = document.getElementById('unit-occupancy-grid');
-      if (!box) return;
-      const blocks = getFeatureScopedBlocks().filter(b => BLOCKS.includes(b));
-      let occupied = 0, vacant = 0;
-      const canEdit = currentSession && ['complex_admin','block_admin'].includes(currentSession.role);
-      box.innerHTML = blocks.flatMap(block => Array.from({length:12}, (_,i) => {
-        const unit = String(i+1), state = getUnitOccupancy(block,unit), rec = getUnitRecord(block,unit);
-        if (state === 'occupied') occupied++; else vacant++;
-        const label = state === 'occupied' ? 'ساکن‌دار' : 'خالی';
-        return `<div class="rounded-lg border ${state==='occupied'?'border-emerald-500/35 bg-emerald-950/20':'border-slate-700 bg-slate-900'} p-2 space-y-1">
-          <div class="flex items-center justify-between gap-1"><strong class="text-xs text-white" dir="ltr">${block} / ${unit}</strong><span class="text-[10px] ${state==='occupied'?'text-emerald-300':'text-slate-400'}">${label}</span></div>
-          ${rec?`<div class="text-[10px] text-slate-400 truncate">${escapeHtmlText(rec.ownerName||'')}</div>`:''}
-          ${canEdit?`<select aria-label="وضعیت ${block} واحد ${unit}" onchange="setUnitOccupancy('${block}','${unit}',this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-md p-1 text-[10px] text-white"><option value="occupied" ${state==='occupied'?'selected':''}>ساکن‌دار</option><option value="vacant" ${state==='vacant'?'selected':''}>خالی</option></select>`:''}
-        </div>`;
-      })).join('');
-      const summary=document.getElementById('unit-occupancy-summary');
-      if(summary) summary.textContent=`${occupied} ساکن‌دار • ${vacant} خالی`;
-    }
-    function setUnitOccupancy(block, unit, value) {
-      if (!currentSession || !['complex_admin','block_admin'].includes(currentSession.role)) return;
-      if (currentSession.role==='block_admin' && normalizeBlockCode(currentSession.block)!==block) return;
-      if (!['occupied','vacant'].includes(value)) return;
-      unitOccupancy[`${block}-${unit}`]=value;
-      saveState([KEYS.unitOccupancy]);
-      renderUnitOccupancy();
-      showToast('وضعیت سکونت واحد ذخیره شد.','success');
-    }
-    function renderMaintenanceTickets() {
-      const box=document.getElementById('maintenance-ticket-list'); if(!box) return;
-      const blocks=getFeatureScopedBlocks();
-      const rows=maintenanceTickets.filter(t=>currentSession?.role==='complex_admin'||blocks.includes(normalizeBlockCode(t.block)))
-        .sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
-      box.innerHTML=rows.length?rows.map(t=>{
-        const canManage=currentSession?.role==='complex_admin'||(currentSession?.role==='block_admin'&&normalizeBlockCode(currentSession.block)===normalizeBlockCode(t.block));
-        const statusText={open:'ثبت‌شده',progress:'در حال تعمیر',resolved:'رفع خرابی'}[t.status]||'ثبت‌شده';
-        return `<article class="rounded-lg border border-slate-700 bg-slate-900 p-3 space-y-2">
-          <div class="flex flex-wrap justify-between gap-2"><strong class="text-xs text-white">${escapeHtmlText(t.block)} • ${escapeHtmlText(t.location)}</strong><span class="text-[10px] ${t.priority==='urgent'?'text-rose-300':'text-slate-400'}">${t.priority==='urgent'?'فوری':'عادی'} | ${statusText}</span></div>
-          <p class="text-xs text-slate-300">${escapeHtmlText(t.description)}</p>
-          <div class="text-[10px] text-slate-500">${escapeHtmlText(t.reporter||'')} • ${escapeHtmlText(t.createdAt||'')}</div>
-          ${canManage?`<div class="flex flex-wrap gap-2"><select onchange="updateMaintenanceStatus('${t.id}',this.value)" class="bg-slate-950 border border-slate-700 rounded-md px-2 py-1 text-[10px] text-white"><option value="open" ${t.status==='open'?'selected':''}>ثبت‌شده</option><option value="progress" ${t.status==='progress'?'selected':''}>در حال تعمیر</option><option value="resolved" ${t.status==='resolved'?'selected':''}>رفع خرابی</option></select><input id="maint-note-${t.id}" placeholder="یادداشت تعمیر/اقدام انجام‌شده" class="min-w-[160px] flex-1 bg-slate-950 border border-slate-700 rounded-md px-2 py-1 text-[10px] text-white"><button onclick="saveMaintenanceNote('${t.id}')" class="bg-cyan-600 rounded-md px-2 py-1 text-[10px] font-bold">ثبت یادداشت</button></div>`:''}
-          ${t.resolutionNote?`<div class="text-[10px] text-emerald-300">یادداشت: ${escapeHtmlText(t.resolutionNote)}</div>`:''}
-        </article>`;
-      }).join(''):'<p class="text-xs text-slate-500">هنوز گزارشی ثبت نشده است.</p>';
-    }
-    function notifyBlockResidents(block, text) {
-      residentsVehicles.filter(r => r.deleted !== true && normalizeBlockCode(r.block) === normalizeBlockCode(block)).forEach(r => {
-        residentSystemNotices.unshift({ id: `RNOT_${Date.now()}_${r.id}`, unitId: r.id, text });
-      });
-      saveState([KEYS.residentNotices]);
-    }
-    function submitMaintenanceTicket() {
-      if(!currentSession||!['complex_admin','block_admin'].includes(currentSession.role)){showToast('برای ثبت گزارش وارد پنل مدیریت شوید.','warning');return;}
-      const block=currentSession.role==='block_admin'?normalizeBlockCode(currentSession.block):normalizeBlockCode(document.getElementById('maintenance-block').value);
-      const location=document.getElementById('maintenance-location').value.trim();
-      const description=document.getElementById('maintenance-description').value.trim();
-      if(!BLOCKS.includes(block)||!location||!description){showToast('بلوک، محل و شرح خرابی را کامل کنید.','warning');return;}
-      maintenanceTickets.unshift({id:`MT_${Date.now()}`,block,location,description,priority:document.getElementById('maintenance-priority').value,status:'open',reporter:currentSession.name||currentSession.fullName||'مدیریت',createdAt:`${getFaDate()} ${getTimeHM()}`,resolutionNote:'',history:[]});
-      document.getElementById('maintenance-location').value='';document.getElementById('maintenance-description').value='';
-      saveState([KEYS.maintenanceTickets]);notifyBlockResidents(block, `گزارش خرابی در ${location} ثبت شد؛ مدیریت در حال پیگیری است.`);renderMaintenanceTickets();showToast('گزارش خرابی ثبت شد و به ساکنین واحدهای ثبت‌شده اطلاع داده شد.','success');
-    }
-    function updateMaintenanceStatus(id,status) {
-      const t=maintenanceTickets.find(x=>x.id===id); if(!t||!['open','progress','resolved'].includes(status))return;
-      if(!(currentSession?.role==='complex_admin'||(currentSession?.role==='block_admin'&&normalizeBlockCode(currentSession.block)===normalizeBlockCode(t.block))))return;
-      t.status=status;t.updatedAt=`${getFaDate()} ${getTimeHM()}`;saveState([KEYS.maintenanceTickets]);notifyBlockResidents(t.block, `وضعیت خرابی ${t.location} به «${({open:'ثبت‌شده',progress:'در حال تعمیر',resolved:'رفع خرابی'})[status]}» تغییر کرد.`);renderMaintenanceTickets();
-    }
-    function saveMaintenanceNote(id) {
-      const t=maintenanceTickets.find(x=>x.id===id);if(!t)return;
-      const note=document.getElementById(`maint-note-${id}`)?.value.trim();if(!note)return;
-      t.resolutionNote=note;t.history=Array.isArray(t.history)?t.history:[];t.history.unshift({note,by:currentSession?.name||'مدیریت',at:`${getFaDate()} ${getTimeHM()}`});
-      saveState([KEYS.maintenanceTickets]);notifyBlockResidents(t.block, `به‌روزرسانی تعمیر ${t.location}: ${note}`);renderMaintenanceTickets();showToast('یادداشت تعمیر ثبت شد و اطلاع‌رسانی انجام شد.','success');
-    }
-    async function submitShiftHandover() {
-      if(!currentSession||currentSession.role!=='guard')return;
-      const receiver=document.getElementById('handover-receiver').value.trim();
-      const notes=document.getElementById('handover-notes').value.trim();
-      if(!receiver||!notes){showToast('نام نگهبان تحویل‌گیرنده و توضیحات را وارد کنید.','warning');return;}
-      let serverNow; try { serverNow=await getAuthoritativeServerTime(); } catch(err) { showToast(err.message||'زمان سرور دریافت نشد.','error'); return; }
-      shiftHandovers.unshift({id:`HO_${Date.now()}`,from:currentSession.fullName,to:receiver,shift:currentSession.shift,date:getFaDate(serverNow),time:getTimeHM(serverNow),notes,createdAt:serverNow.toISOString()});
-      document.getElementById('handover-receiver').value='';document.getElementById('handover-notes').value='';
-      saveState([KEYS.shiftHandovers]);renderShiftHandoverHistory();showToast('تحویل شیفت ثبت شد.','success');
-    }
-    function renderShiftHandoverHistory() {
-      const isAdmin=currentSession?.role==='complex_admin';
-      const visible=shiftHandovers.filter(h=>isAdmin||currentSession?.role==='guard');
-      const html=visible.slice(0,20).map(h=>`<div class="rounded-lg bg-slate-950 border border-slate-700 p-2 text-[10px]"><strong class="text-violet-300">${escapeHtmlText(h.from)} ← ${escapeHtmlText(h.to)}</strong><div class="text-slate-400">${escapeHtmlText(h.date)} ${escapeHtmlText(h.time)} • ${h.shift==='day'?'روز':'شب'}</div><div class="text-slate-300">${escapeHtmlText(h.notes)}</div></div>`).join('')||'<p class="text-slate-500">سابقه‌ای ثبت نشده است.</p>';
-      ['guard-handover-history','admin-handover-history'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html;});
-    }
-    function initNewFeatureControls() {
-      const sel=document.getElementById('maintenance-block');
-      if(sel&&!sel.options.length) BLOCKS.forEach(b=>{const o=document.createElement('option');o.value=b;o.textContent=b;sel.appendChild(o);});
-      if(currentSession?.role==='block_admin'&&sel){sel.value=normalizeBlockCode(currentSession.block);sel.disabled=true;}
-      renderUnitOccupancy();renderMaintenanceTickets();renderShiftHandoverHistory();
-    }
-
     /* ================= راه‌اندازی اولیه ================= */
-
     async function initApp() {
       populateBlockSelects();
       updateClockAndDateDisplay(new Date());
@@ -5534,7 +5351,6 @@
       refreshAllCaptchas();
       updateAllLockStatuses();
       refreshIconsSafely();
-      initNewFeatureControls();
 
       const remoteMap = await fetchInitialSupabaseState();
       if (remoteMap) {
