@@ -893,6 +893,7 @@
         <button type="button" role="tab" onclick="switchAdminTab('residents')" id="atab-residents" class="flex-1 min-w-[90px] py-2 px-2.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">
           ساکنین
         </button>
+        <button type="button" role="tab" onclick="switchAdminTab('operations')" id="atab-operations" class="flex-1 min-w-[90px] py-2 px-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800">عملیات مجتمع</button>
         <button type="button" role="tab" onclick="switchAdminTab('qrcodes')" id="atab-qrcodes" class="super-only flex-1 min-w-[90px] py-2 px-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800">
           QRکد
         </button>
@@ -1226,6 +1227,35 @@
       </div>
 
       <!-- سربرگ: QRکد -->
+      <div role="tabpanel" id="apanel-operations" class="hidden rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-6">
+        <section class="space-y-3">
+          <h3 class="font-black text-cyan-300">وضعیت سکونت ۸۴ واحد مجتمع</h3>
+          <p class="text-xs text-slate-400">وضعیت بر اساس پرونده‌های ثبت‌شده ساکنین نمایش داده می‌شود. واحد بدون پرونده، خالی در نظر گرفته می‌شود.</p>
+          <div id="occupancy-summary" class="text-sm font-bold text-white"></div>
+          <div id="occupancy-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2"></div>
+        </section>
+        <section class="space-y-3 border-t border-slate-800 pt-5">
+          <h3 class="font-black text-amber-300">ثبت تحویل شیفت نگهبانی</h3>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input id="handover-from" class="bg-slate-950 border border-slate-700 rounded-xl p-2 text-sm text-white" placeholder="نام نگهبان تحویل‌دهنده">
+            <input id="handover-to" class="bg-slate-950 border border-slate-700 rounded-xl p-2 text-sm text-white" placeholder="نام نگهبان تحویل‌گیرنده">
+          </div>
+          <textarea id="handover-notes" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-sm text-white" placeholder="وضعیت محوطه، کلیدها، موارد باز و توضیحات"></textarea>
+          <button type="button" onclick="saveVanakHandover()" class="bg-amber-500 text-slate-950 rounded-xl px-4 py-2 text-sm font-black">ثبت تحویل شیفت</button>
+          <div id="handover-history" class="space-y-2"></div>
+        </section>
+        <section class="space-y-3 border-t border-slate-800 pt-5">
+          <h3 class="font-black text-rose-300">ثبت خرابی و پیگیری تعمیرات</h3>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input id="fault-location" class="bg-slate-950 border border-slate-700 rounded-xl p-2 text-sm text-white" placeholder="محل خرابی (مثلاً B2، پارکینگ)">
+            <input id="fault-title" class="bg-slate-950 border border-slate-700 rounded-xl p-2 text-sm text-white" placeholder="عنوان خرابی">
+          </div>
+          <textarea id="fault-description" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-sm text-white" placeholder="شرح خرابی و اقدامات انجام‌شده"></textarea>
+          <button type="button" onclick="addVanakFault()" class="bg-rose-600 text-white rounded-xl px-4 py-2 text-sm font-black">ثبت خرابی</button>
+          <div id="fault-list" class="space-y-2"></div>
+        </section>
+      </div>
+
       <div role="tabpanel" id="apanel-qrcodes" class="hidden super-only rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-4">
         <div class="rounded-xl bg-cyan-950/25 border border-cyan-500/35 p-3.5 text-xs text-cyan-200 flex flex-wrap items-center justify-between gap-2">
           <span>
@@ -3763,7 +3793,7 @@
     }
 
     function switchAdminTab(tab) {
-      const tabs = ['managers', 'guards', 'residents', 'qrcodes', 'messages'];
+      const tabs = ['managers', 'guards', 'residents', 'operations', 'qrcodes', 'messages'];
       tabs.forEach(t => {
         const btn = document.getElementById(`atab-${t}`);
         const pnl = document.getElementById(`apanel-${t}`);
@@ -3784,6 +3814,8 @@
         switchGuardSubTab('reports');
       } else if (tab === 'residents') {
         switchResidentSubTab(selectedResidentSubTab);
+      } else if (tab === 'operations') {
+        renderVanakOperations();
       } else if (tab === 'qrcodes') {
         renderQrSectionsIfVisible();
       } else if (tab === 'messages') {
@@ -5340,6 +5372,57 @@
         renderSupportChatMessages();
       }
       refreshIconsSafely();
+    }
+
+    // عملیات مجتمع ونک؛ نگهداری محلی تا زمان تکمیل مجوزهای امن سرور
+    const VANAK_HANDOVER_KEY = 'vanak_v1_shift_handovers';
+    const VANAK_FAULT_KEY = 'vanak_v1_maintenance_faults';
+    function readVanakLocalList(key) { try { const v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; } catch (_) { return []; } }
+    function vanakLocalTimestamp() { return new Date().toLocaleString('fa-IR'); }
+    function renderVanakOperations() {
+      const grid = document.getElementById('occupancy-grid');
+      if (grid) {
+        let occupied = 0;
+        const visibleBlocks = currentSession?.role === 'block_admin' ? [normalizeBlockCode(currentSession.block)] : BLOCKS;
+        grid.innerHTML = visibleBlocks.map(block => Array.from({length:12}, (_,i) => {
+          const unit = String(i+1);
+          const resident = residentsVehicles.find(r => r.deleted !== true && normalizeBlockCode(r.block) === block && normalizeDigits(r.unit || r.unitNumber || r.unitNo || '') === unit && r.active !== false);
+          if (resident) occupied++;
+          return `<div class="rounded-lg border ${resident ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-slate-700 bg-slate-950'} p-2 text-center"><div class="text-[10px] text-slate-400">${block}</div><div class="font-black text-white">واحد ${unit}</div><div class="text-[10px] ${resident ? 'text-emerald-300' : 'text-slate-500'}">${resident ? 'ساکن‌دار' : 'خالی'}</div></div>`;
+        }).join('')).join('');
+        const summary = document.getElementById('occupancy-summary');
+        const totalVisible = (currentSession?.role === 'block_admin' ? 1 : 7) * 12;
+        if (summary) summary.textContent = `ساکن‌دار: ${occupied} واحد از ${totalVisible}  |  خالی: ${totalVisible-occupied} واحد${currentSession?.role === 'block_admin' ? ` | محدوده دسترسی: ${currentSession.block}` : ''}`;
+      }
+      const handovers = readVanakLocalList(VANAK_HANDOVER_KEY);
+      const hh = document.getElementById('handover-history');
+      if (hh) hh.innerHTML = handovers.length ? handovers.slice().reverse().map(x => `<div class="rounded-xl bg-slate-950 border border-slate-700 p-3 text-xs"><b>${escapeHtmlText(x.from)} ← ${escapeHtmlText(x.to)}</b><div class="text-slate-400 mt-1">${escapeHtmlText(x.at)}</div><p class="mt-1 text-slate-300">${escapeHtmlText(x.notes)}</p></div>`).join('') : '<p class="text-xs text-slate-500">هنوز تحویل شیفتی ثبت نشده است.</p>';
+      const faults = readVanakLocalList(VANAK_FAULT_KEY);
+      const fl = document.getElementById('fault-list');
+      if (fl) fl.innerHTML = faults.length ? faults.slice().reverse().map(x => `<div class="rounded-xl bg-slate-950 border border-slate-700 p-3 text-xs space-y-1"><div class="font-bold text-white">${escapeHtmlText(x.title)} — ${escapeHtmlText(x.location)}</div><div class="text-slate-400">${escapeHtmlText(x.at)} | وضعیت: ${x.done ? 'رفع شده' : 'در انتظار تعمیر'}</div><p class="text-slate-300">${escapeHtmlText(x.description)}</p>${x.done ? '' : `<button onclick="resolveVanakFault('${x.id}')" class="mt-1 px-3 py-1 rounded-lg bg-emerald-700 text-white font-bold">ثبت رفع خرابی</button>`}</div>`).join('') : '<p class="text-xs text-slate-500">موردی ثبت نشده است.</p>';
+    }
+    function saveVanakHandover() {
+      const from = document.getElementById('handover-from').value.trim(), to = document.getElementById('handover-to').value.trim();
+      if (!from || !to) return showToast('نام هر دو نگهبان را وارد کنید.', 'warning');
+      const list = readVanakLocalList(VANAK_HANDOVER_KEY);
+      list.push({id: String(Date.now()), from, to, notes: document.getElementById('handover-notes').value.trim(), at: vanakLocalTimestamp()});
+      localStorage.setItem(VANAK_HANDOVER_KEY, JSON.stringify(list));
+      document.getElementById('handover-from').value = ''; document.getElementById('handover-to').value = ''; document.getElementById('handover-notes').value = '';
+      renderVanakOperations(); showToast('تحویل شیفت ثبت شد.', 'success');
+    }
+    function addVanakFault() {
+      const location = document.getElementById('fault-location').value.trim(), title = document.getElementById('fault-title').value.trim();
+      if (!location || !title) return showToast('محل و عنوان خرابی را وارد کنید.', 'warning');
+      const list = readVanakLocalList(VANAK_FAULT_KEY);
+      list.push({id: String(Date.now()), location, title, description: document.getElementById('fault-description').value.trim(), at: vanakLocalTimestamp(), done:false});
+      localStorage.setItem(VANAK_FAULT_KEY, JSON.stringify(list));
+      document.getElementById('fault-location').value = ''; document.getElementById('fault-title').value = ''; document.getElementById('fault-description').value = '';
+      renderVanakOperations(); showToast('خرابی ثبت شد.', 'success');
+    }
+    function resolveVanakFault(id) {
+      const list = readVanakLocalList(VANAK_FAULT_KEY), item = list.find(x => x.id === id);
+      if (!item) return; item.done = true; item.resolvedAt = vanakLocalTimestamp();
+      localStorage.setItem(VANAK_FAULT_KEY, JSON.stringify(list)); renderVanakOperations(); showToast('رفع خرابی ثبت شد.', 'success');
     }
 
     /* ================= راه‌اندازی اولیه ================= */
