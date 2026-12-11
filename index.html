@@ -1478,9 +1478,13 @@
     let complexManager = safeJsonParse(localStorage.getItem(KEYS.complexMgr), null) || {
       name: 'مدیریت مجتمع',
       username: 'farzadlotfi',
-      password: '3258803307',
       role: 'complex_admin'
     };
+    if (Object.prototype.hasOwnProperty.call(complexManager, 'password')) {
+      delete complexManager.password;
+      localStorage.setItem(KEYS.complexMgr, JSON.stringify(complexManager));
+    }
+    complexManager.username = 'farzadlotfi';
     complexManager.name = sanitizeComplexDisplayTitle(complexManager.name);
 
     let blockManagers = safeJsonParse(localStorage.getItem(KEYS.blockMgrs), []);
@@ -1638,6 +1642,7 @@
     if (!complexSettings.rulesText) complexSettings.rulesText = DEFAULT_RULES_TEXT;
 
     let rememberedAuth = safeJsonParse(localStorage.getItem(KEYS.rememberedAuth), null);
+    if (rememberedAuth && rememberedAuth.kind === 'mgmt') { rememberedAuth = null; localStorage.removeItem(KEYS.rememberedAuth); }
     let loginSecurity = safeJsonParse(localStorage.getItem(KEYS.loginSecurity), null) || {
       mgmt: { fails: 0, lockedUntil: 0 },
       guard: { fails: 0, lockedUntil: 0 },
@@ -2251,7 +2256,7 @@
       if (!autoCreds) showToast(`${currentSession.fullName} خوش آمدید.`, 'success');
     }
 
-    function handleManagementLogin(autoCreds = null) {
+    async function handleManagementLogin(autoCreds = null) {
       if (!autoCreds) {
         const lockMsg = checkLockout('mgmt');
         if (lockMsg) {
@@ -2277,14 +2282,29 @@
         return;
       }
 
-      if (user === complexManager.username && pass === complexManager.password) {
-        resetFailedAttempts('mgmt');
-        rememberedAuth = remember ? { kind: 'mgmt', username: user, password: pass } : (!autoCreds ? null : rememberedAuth);
-        currentSession = { role: 'complex_admin', name: 'مدیریت مجتمع', block: null };
-        saveState([]);
-        collapseAuthBoxes();
-        openAdminPanel();
-        if (!autoCreds) showToast('خوش آمدید، مدیریت مجتمع ونک (دسترسی کامل).', 'success');
+      if (user === 'farzadlotfi') {
+        try {
+          const response = await fetch(`${SUPABASE_URL}/functions/v1/Vanak-auth`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+            body: JSON.stringify({ action: 'login', username: user, password: pass })
+          });
+          const result = await response.json();
+          if (!response.ok || !result.access_token || !result.refresh_token) {
+            throw new Error(result.error || 'ورود مدیر اصلی انجام نشد.');
+          }
+          const { error: sessionError } = await sbClient.auth.setSession({ access_token: result.access_token, refresh_token: result.refresh_token });
+          if (sessionError) throw sessionError;
+          currentSession = { role: 'complex_admin', name: 'مدیریت مجتمع', block: null };
+          rememberedAuth = null;
+          localStorage.removeItem(KEYS.rememberedAuth);
+          resetFailedAttempts('mgmt');
+          collapseAuthBoxes();
+          openAdminPanel();
+          if (!autoCreds) showToast('خوش آمدید، مدیریت مجتمع ونک (دسترسی کامل).', 'success');
+        } catch (error) {
+          showToast(error.message || 'ارتباط با سرور احراز هویت برقرار نشد.', 'error');
+        }
         return;
       }
 
@@ -2469,24 +2489,28 @@
       showToast('پروفایل با موفقیت ذخیره شد.', 'success');
     }
 
-    function changeSharedComplexPassword() {
+    async function changeSharedComplexPassword() {
       if (!currentSession || currentSession.role !== 'complex_admin') return;
       const oldP = document.getElementById('shared-complex-old-pass').value.trim();
       const newP = document.getElementById('shared-complex-new-pass').value.trim();
-      if (oldP !== complexManager.password) {
-        showToast('رمز عبور فعلی اشتباه است.', 'error');
-        return;
-      }
       const err = validatePasswordStrength(newP);
-      if (err) {
-        showToast(err, 'warning');
-        return;
-      }
-      complexManager.password = newP;
-      document.getElementById('shared-complex-old-pass').value = '';
-      document.getElementById('shared-complex-new-pass').value = '';
-      saveState([KEYS.complexMgr]);
-      showToast('رمز عبور مدیریت مجتمع تغییر کرد.', 'success');
+      if (err) { showToast(err, 'warning'); return; }
+      try {
+        const response = await fetch(`${SUPABASE_URL}/functions/v1/Vanak-auth`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+          body: JSON.stringify({ action: 'login', username: 'farzadlotfi', password: oldP })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.access_token || !result.refresh_token) throw new Error(result.error || 'رمز فعلی نادرست است.');
+        const { error: sessionError } = await sbClient.auth.setSession({ access_token: result.access_token, refresh_token: result.refresh_token });
+        if (sessionError) throw sessionError;
+        const { error } = await sbClient.auth.updateUser({ password: newP });
+        if (error) throw error;
+        document.getElementById('shared-complex-old-pass').value = '';
+        document.getElementById('shared-complex-new-pass').value = '';
+        showToast('رمز عبور مدیریت مجتمع تغییر کرد.', 'success');
+      } catch (error) { showToast(error.message || 'تغییر رمز انجام نشد.', 'error'); }
     }
 
     /* ================= مدال پیام مدیریت، مودال قوانین و فرم ثبت‌نام ساکنین ================= */
@@ -5441,10 +5465,6 @@
       }
       subscribeSupabaseRealtime();
 
-      if (rememberedAuth && rememberedAuth.kind === 'mgmt' && rememberedAuth.username && rememberedAuth.password) {
-        handleManagementLogin(rememberedAuth);
-        return;
-      }
       if (rememberedAuth && rememberedAuth.kind === 'guard' && rememberedAuth.username && rememberedAuth.password) {
         handleGuardLogin(rememberedAuth);
       }
